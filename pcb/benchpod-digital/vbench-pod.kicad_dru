@@ -1,4 +1,5 @@
 (version 1)
 (rule "USB-C fine pitch"
   (condition "A.intersectsCourtyard('USBC1') && B.intersectsCourtyard('USBC1')")
-  (constraint clearance (min 0.1mm)))
+  (constraint clearance (min 0.1mm))
+  (constraint hole_clearance (min 0.15mm)))
