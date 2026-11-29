@@ -1666,20 +1666,18 @@
 				)
 			)
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at -5.72 2)
 			(size 3.3 3.3)
 			(drill 3.3)
 			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
 			(uuid "7dc64449-958c-4db0-8225-c8d96aeeb63b")
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at 5.72 2)
 			(size 3.3 3.3)
 			(drill 3.3)
 			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
 			(uuid "3f7576f0-18dc-4799-8c31-00f50654d242")
 		)
 		(pad "1" thru_hole rect
@@ -125822,20 +125820,18 @@
 			(layer "F.CrtYd")
 			(uuid "7208aa30-cc38-4645-9e19-d19e7141b2f8")
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at -2.9 -1.21)
 			(size 0.75 0.75)
 			(drill 0.75)
 			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
 			(uuid "44afc970-d776-47be-b642-41d954094fdc")
 		)
-		(pad "" thru_hole circle
+		(pad "" np_thru_hole circle
 			(at 2.9 -1.21)
 			(size 0.75 0.75)
 			(drill 0.75)
 			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
 			(uuid "f06a6d55-943d-4a47-9eaa-1e68cdbd0811")
 		)
 		(pad "1" thru_hole oval
@@ -187768,7 +187764,7 @@
 				(xy 147.781388 129.966575) (xy 147.753792 129.952514) (xy 147.743 129.944673) (xy 147.707036 129.895173)
 				(xy 147.707036 129.895172) (xy 147.702914 129.882485) (xy 147.698069 129.851894) (xy 147.698069 129.460158)
 				(xy 147.702913 129.429569) (xy 147.705305 129.422206) (xy 147.71046 129.406338) (xy 147.734609 129.366929)
-				(xy 150.37446 126.72708) (xy 150.38715 126.7051) (xy 150.414021 126.658558) (xy 150.4345 126.582131)
+				(xy 150.37446 126.72708) (xy 150.380146 126.717231) (xy 150.414021 126.658558) (xy 150.4345 126.582131)
 				(xy 150.4345 121.738728) (xy 150.439344 121.708139) (xy 150.446891 121.684908) (xy 150.47104 121.645499)
 				(xy 151.104959 121.01158) (xy 151.110501 121.008757) (xy 151.113978 121.003598) (xy 151.130009 120.99338)
 				(xy 151.151779 120.982288) (xy 151.19672 120.9715) (xy 151.359389 120.9715) (xy 151.389977 120.976343)
