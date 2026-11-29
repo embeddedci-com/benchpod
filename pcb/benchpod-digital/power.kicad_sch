@@ -10194,6 +10194,200 @@
 		)
 	)
 	(symbol
+		(lib_id "lcsc_lib:SMAJ36CA_C19077551")
+		(at 314.96 186.69 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7a19400e-193b-48d9-957d-d5ef250d4cb2")
+		(property "Reference" "D27"
+			(at 317.5 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SMAJ22CA"
+			(at 317.5 187.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "lcsc_footprints:C41376408_SMA_L4_3-W2_6-LS5_2-RD"
+			(at 314.96 196.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/40219cfd91ddff7816ff7ad89af3a8cb.pdf?productCode=C5353129"
+			(at 312.674 186.563 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMAJ22CA bidirectional TVS, 22 V standoff"
+			(at 314.96 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5353129"
+			(at 314.96 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "FOSAN"
+			(at 314.96 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SMAJ22CA"
+			(at 314.96 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c4b0a293-54fe-485a-8517-a392833efd87")
+		)
+		(pin "1"
+			(uuid "929688d8-60a3-4cdf-bd85-3ecf90f5cb26")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/5fbb3589-bf91-49a6-88dd-41ebe8e63af9"
+					(reference "D27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 314.96 191.77 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8c018fe7-d1d6-48d1-9d59-cd04a79118f8")
+		(property "Reference" "#PWR0417"
+			(at 314.96 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.96 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 314.96 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d15751fe-80d2-49c1-bce4-bd4795414ed4")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/5fbb3589-bf91-49a6-88dd-41ebe8e63af9"
+					(reference "#PWR0417")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 290.83 185.42 0)
 		(unit 1)
@@ -23097,13 +23291,23 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 181.61) (xy 325.12 181.61)
+			(xy 300.99 181.61) (xy 314.96 181.61)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "10c586c5-ebf3-4212-898b-3a97aa9e7089")
+		(uuid "28b30408-7ee3-47a9-9f74-854895c0a229")
+	)
+	(wire
+		(pts
+			(xy 314.96 181.61) (xy 325.12 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2c8432d-d3bf-4bc0-996d-13acff4504fd")
 	)
 	(wire
 		(pts
@@ -23594,6 +23798,12 @@
 			(type default)
 		)
 		(uuid "fd491d99-2a8e-49ac-9e29-7ed5e90f22b3")
+	)
+	(junction
+		(at 314.96 181.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b1c1686c-1a9c-473f-b54b-cceb287efe2f")
 	)
 	(junction
 		(at 36.83 92.71)
