@@ -20,7 +20,7 @@ hole and pin lines up with the pod.
 | P1–P8 | BAT WIRELESS BWCD-L6.5W2.0H2.0, LCSC C2826552 | SMD pogo pin, 6.5 mm, 2.0 mm plunger out, 100 g; JLC reflows them. In the BOM and placement files. |
 | J1 | Bossie BX-PZ2.54-1-8PWZ, LCSC C49326132 | 1×8 right-angle pin header, 2.54 mm; goes to the controller pod, the pins hang over the bottom edge. JLC can place it (through-hole). |
 | H1, H2 | 6.4 mm holes (no part) | The stand's posts under the pod's H11/H14 come up through them |
-| H3, H4 | M2.5 plated holes (no part) | M2.5×8 screws into the stand's floor |
+| H3, H4 | M2.5 plated holes (no part) | M2.5×6 screws into the stand's floor |
 
 Every part has an LCSC number, so JLC can assemble the whole board: the BOM has two lines (8 pogo pins, 1 header). The pogo pins have a 3D model (`../libs/3dmodels/BWCD-L6.5W2.0H2.0.step`), so they show in KiCad's 3D viewer.
 
