@@ -1975,6 +1975,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -11495,7 +11610,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a0a1c7f7-c7bc-45a6-ba12-030ced338cb3")
-		(property "Reference" "#PWRL001"
+		(property "Reference" "#PWR0172"
 			(at 25.4 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -11555,7 +11670,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL001")
+					(reference "#PWR0172")
 					(unit 1)
 				)
 			)
@@ -11573,7 +11688,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b281d559-1d05-4e26-8e23-b6182cd9b4b0")
-		(property "Reference" "#PWRL002"
+		(property "Reference" "#PWR0173"
 			(at 35.56 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -11633,7 +11748,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL002")
+					(reference "#PWR0173")
 					(unit 1)
 				)
 			)
@@ -11651,7 +11766,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b633a630-3581-4177-8b12-7af57fe2d5db")
-		(property "Reference" "#PWRL003"
+		(property "Reference" "#PWR0174"
 			(at 45.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -11711,7 +11826,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL003")
+					(reference "#PWR0174")
 					(unit 1)
 				)
 			)
@@ -11729,7 +11844,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "43d50a16-cea5-40ec-abef-3b69e41ced22")
-		(property "Reference" "#PWRL004"
+		(property "Reference" "#PWR0175"
 			(at 55.88 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -11789,7 +11904,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL004")
+					(reference "#PWR0175")
 					(unit 1)
 				)
 			)
@@ -11807,7 +11922,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "98890596-2b84-41c0-a1ab-e036dd78fff0")
-		(property "Reference" "#PWRL005"
+		(property "Reference" "#PWR0176"
 			(at 73.66 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -11868,7 +11983,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL005")
+					(reference "#PWR0176")
 					(unit 1)
 				)
 			)
@@ -11886,7 +12001,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cf72ba71-9439-4a4f-8864-b327c7885904")
-		(property "Reference" "#PWRL006"
+		(property "Reference" "#PWR0177"
 			(at 104.14 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -11946,7 +12061,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL006")
+					(reference "#PWR0177")
 					(unit 1)
 				)
 			)
@@ -11964,7 +12079,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c586f24c-26ae-416c-9f48-82e4010aa5d5")
-		(property "Reference" "#PWRL007"
+		(property "Reference" "#PWR0178"
 			(at 114.3 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -12024,7 +12139,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL007")
+					(reference "#PWR0178")
 					(unit 1)
 				)
 			)
@@ -12041,7 +12156,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e78fa380-6295-48ed-9050-2634e0721f46")
-		(property "Reference" "#PWRL008"
+		(property "Reference" "#PWR0179"
 			(at 109.22 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -12101,7 +12216,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL008")
+					(reference "#PWR0179")
 					(unit 1)
 				)
 			)
@@ -12145,7 +12260,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eaad1f16-bb27-4204-8970-eac366291bcd")
-		(property "Reference" "#PWRL009"
+		(property "Reference" "#PWR0180"
 			(at 25.4 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -12205,7 +12320,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL009")
+					(reference "#PWR0180")
 					(unit 1)
 				)
 			)
@@ -12223,7 +12338,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "eceadb51-6944-4ddb-bfdd-1ede35cd61de")
-		(property "Reference" "#PWRL010"
+		(property "Reference" "#PWR0181"
 			(at 35.56 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12283,7 +12398,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL010")
+					(reference "#PWR0181")
 					(unit 1)
 				)
 			)
@@ -12301,7 +12416,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c89e5218-d916-4ee9-91cf-904c720eb24a")
-		(property "Reference" "#PWRL011"
+		(property "Reference" "#PWR0182"
 			(at 45.72 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12361,7 +12476,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL011")
+					(reference "#PWR0182")
 					(unit 1)
 				)
 			)
@@ -12379,7 +12494,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c89fc590-2707-41d9-b27f-ca1bc64c52ba")
-		(property "Reference" "#PWRL012"
+		(property "Reference" "#PWR0183"
 			(at 55.88 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12439,7 +12554,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL012")
+					(reference "#PWR0183")
 					(unit 1)
 				)
 			)
@@ -12457,7 +12572,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b056616-2853-4eac-af14-8c35bbc0b750")
-		(property "Reference" "#PWRL013"
+		(property "Reference" "#PWR0184"
 			(at 76.2 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -12517,7 +12632,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL013")
+					(reference "#PWR0184")
 					(unit 1)
 				)
 			)
@@ -12535,7 +12650,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2de38951-f077-4a4b-87ad-008a7eca3c51")
-		(property "Reference" "#PWRL014"
+		(property "Reference" "#PWR0185"
 			(at 91.44 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12595,7 +12710,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL014")
+					(reference "#PWR0185")
 					(unit 1)
 				)
 			)
@@ -12613,7 +12728,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ca5a8ea8-8b2e-4e79-96ab-ad0b0249c80a")
-		(property "Reference" "#PWRL015"
+		(property "Reference" "#PWR0186"
 			(at 101.6 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12673,7 +12788,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL015")
+					(reference "#PWR0186")
 					(unit 1)
 				)
 			)
@@ -12690,7 +12805,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "69262af7-91a3-4da9-b093-4e3820f3bc21")
-		(property "Reference" "#PWRL016"
+		(property "Reference" "#PWR0187"
 			(at 96.52 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -12750,7 +12865,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL016")
+					(reference "#PWR0187")
 					(unit 1)
 				)
 			)
@@ -12783,7 +12898,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2f00ad50-901a-494f-9dfb-64ff75f1e9ed")
-		(property "Reference" "#PWRL017"
+		(property "Reference" "#PWR0188"
 			(at 142.24 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -12843,7 +12958,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL017")
+					(reference "#PWR0188")
 					(unit 1)
 				)
 			)
@@ -12861,7 +12976,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "33dc56a6-9cc4-40c5-ae55-2cc15068eec9")
-		(property "Reference" "#PWRL018"
+		(property "Reference" "#PWR0189"
 			(at 152.4 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -12921,7 +13036,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL018")
+					(reference "#PWR0189")
 					(unit 1)
 				)
 			)
@@ -12939,7 +13054,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e31e4eba-d340-4777-8f1f-3ebb5333ffd9")
-		(property "Reference" "#PWRL019"
+		(property "Reference" "#PWR0190"
 			(at 162.56 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -12999,7 +13114,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL019")
+					(reference "#PWR0190")
 					(unit 1)
 				)
 			)
@@ -13017,7 +13132,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fb6bfd5b-67af-4c03-b741-dbb79266e785")
-		(property "Reference" "#PWRL020"
+		(property "Reference" "#PWR0191"
 			(at 187.96 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -13078,7 +13193,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL020")
+					(reference "#PWR0191")
 					(unit 1)
 				)
 			)
@@ -13116,7 +13231,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f8a02171-92ad-4598-9078-1b30fc12a133")
-		(property "Reference" "#PWRL021"
+		(property "Reference" "#PWR0192"
 			(at 218.44 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -13176,7 +13291,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL021")
+					(reference "#PWR0192")
 					(unit 1)
 				)
 			)
@@ -13194,7 +13309,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a1ec95ed-6050-47c7-bca7-8188d9ebb6e8")
-		(property "Reference" "#PWRL022"
+		(property "Reference" "#PWR0193"
 			(at 228.6 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -13254,7 +13369,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL022")
+					(reference "#PWR0193")
 					(unit 1)
 				)
 			)
@@ -13271,7 +13386,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6830b5a5-3079-4b9d-a2fd-8385d834d687")
-		(property "Reference" "#PWRL023"
+		(property "Reference" "#PWR0194"
 			(at 223.52 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -13331,7 +13446,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL023")
+					(reference "#PWR0194")
 					(unit 1)
 				)
 			)
@@ -13349,7 +13464,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a693f3b2-0274-4bec-9e18-b68f3fc9aee5")
-		(property "Reference" "#PWRL024"
+		(property "Reference" "#PWR0195"
 			(at 251.46 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -13409,7 +13524,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL024")
+					(reference "#PWR0195")
 					(unit 1)
 				)
 			)
@@ -13426,7 +13541,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "14e3ac9e-f080-4991-883c-66f4fed4bd1b")
-		(property "Reference" "#PWRL025"
+		(property "Reference" "#PWR0196"
 			(at 248.92 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -13487,7 +13602,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL025")
+					(reference "#PWR0196")
 					(unit 1)
 				)
 			)
@@ -13516,7 +13631,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "47ce4d2b-1d1e-41da-93a3-14635821aa84")
-		(property "Reference" "#PWRL026"
+		(property "Reference" "#PWR0197"
 			(at 142.24 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -13576,7 +13691,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL026")
+					(reference "#PWR0197")
 					(unit 1)
 				)
 			)
@@ -13594,7 +13709,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2d8f80c7-fe02-4127-ae2f-8ed8d0a0f921")
-		(property "Reference" "#PWRL027"
+		(property "Reference" "#PWR0198"
 			(at 157.48 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13654,7 +13769,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL027")
+					(reference "#PWR0198")
 					(unit 1)
 				)
 			)
@@ -13672,7 +13787,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d77cf525-7f84-47b8-8f85-d84eec3ec35c")
-		(property "Reference" "#PWRL028"
+		(property "Reference" "#PWR0199"
 			(at 167.64 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13732,7 +13847,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL028")
+					(reference "#PWR0199")
 					(unit 1)
 				)
 			)
@@ -13750,7 +13865,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8f533eee-9964-453f-9fc1-8802d94aa07f")
-		(property "Reference" "#PWRL029"
+		(property "Reference" "#PWR0200"
 			(at 193.04 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13811,7 +13926,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL029")
+					(reference "#PWR0200")
 					(unit 1)
 				)
 			)
@@ -13829,7 +13944,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d46dec2a-38cb-48ec-bbe3-d36837115c12")
-		(property "Reference" "#PWRL030"
+		(property "Reference" "#PWR0201"
 			(at 187.96 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -13889,7 +14004,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL030")
+					(reference "#PWR0201")
 					(unit 1)
 				)
 			)
@@ -13907,7 +14022,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "009c9526-73b3-48f0-8213-4b79c395cc76")
-		(property "Reference" "#PWRL031"
+		(property "Reference" "#PWR0202"
 			(at 198.12 127 0)
 			(hide yes)
 			(show_name no)
@@ -13967,7 +14082,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL031")
+					(reference "#PWR0202")
 					(unit 1)
 				)
 			)
@@ -13985,7 +14100,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7de527f5-ed9d-48c9-b790-d4d3c5a0adc2")
-		(property "Reference" "#PWRL032"
+		(property "Reference" "#PWR0203"
 			(at 210.82 127 0)
 			(hide yes)
 			(show_name no)
@@ -14045,7 +14160,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL032")
+					(reference "#PWR0203")
 					(unit 1)
 				)
 			)
@@ -14062,7 +14177,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4ee80884-17bb-4c27-8102-84aee2327a04")
-		(property "Reference" "#PWRL033"
+		(property "Reference" "#PWR0204"
 			(at 204.47 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -14122,7 +14237,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL033")
+					(reference "#PWR0204")
 					(unit 1)
 				)
 			)
@@ -14139,7 +14254,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ca70ac23-a3c4-4224-bf54-1e9118e0b19f")
-		(property "Reference" "#PWRL034"
+		(property "Reference" "#PWR0205"
 			(at 223.52 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -14200,7 +14315,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL034")
+					(reference "#PWR0205")
 					(unit 1)
 				)
 			)
@@ -14217,7 +14332,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f9bb079-fe30-4166-bfef-dbc5fffec80c")
-		(property "Reference" "#PWRL035"
+		(property "Reference" "#PWR0206"
 			(at 246.38 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -14277,7 +14392,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL035")
+					(reference "#PWR0206")
 					(unit 1)
 				)
 			)
@@ -14295,7 +14410,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "11f36cd5-4735-41bf-a9e1-1c25796b5766")
-		(property "Reference" "#PWRL036"
+		(property "Reference" "#PWR0207"
 			(at 246.38 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -14355,7 +14470,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL036")
+					(reference "#PWR0207")
 					(unit 1)
 				)
 			)
@@ -14373,7 +14488,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "95a0b4ae-9312-40b8-8b45-8721a64569af")
-		(property "Reference" "#PWRL037"
+		(property "Reference" "#PWR0208"
 			(at 223.52 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -14434,7 +14549,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL037")
+					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -14464,7 +14579,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "122e95ee-da50-44c9-8f4f-0071ed809b3f")
-		(property "Reference" "#PWRL038"
+		(property "Reference" "#PWR0209"
 			(at 317.5 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14525,7 +14640,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL038")
+					(reference "#PWR0209")
 					(unit 1)
 				)
 			)
@@ -14542,7 +14657,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cce7d146-8f25-4ac5-a48d-d97978085ce4")
-		(property "Reference" "#PWRL039"
+		(property "Reference" "#PWR0210"
 			(at 281.94 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -14602,7 +14717,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL039")
+					(reference "#PWR0210")
 					(unit 1)
 				)
 			)
@@ -14620,7 +14735,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f8f1318f-274d-4d6a-9359-2acf09ff12a6")
-		(property "Reference" "#PWRL040"
+		(property "Reference" "#PWR0211"
 			(at 289.56 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -14680,7 +14795,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL040")
+					(reference "#PWR0211")
 					(unit 1)
 				)
 			)
@@ -14698,7 +14813,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "533e75c8-cba0-4104-a68f-637f341b50c9")
-		(property "Reference" "#PWRL041"
+		(property "Reference" "#PWR0212"
 			(at 297.18 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -14758,7 +14873,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL041")
+					(reference "#PWR0212")
 					(unit 1)
 				)
 			)
@@ -14776,7 +14891,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b0f3161c-1a94-49c9-97ee-a75eff6d8c92")
-		(property "Reference" "#PWRL042"
+		(property "Reference" "#PWR0213"
 			(at 381 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -14836,7 +14951,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL042")
+					(reference "#PWR0213")
 					(unit 1)
 				)
 			)
@@ -14854,7 +14969,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4838ed27-416c-4601-b4e9-af216ad05067")
-		(property "Reference" "#PWRL043"
+		(property "Reference" "#PWR0214"
 			(at 391.16 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -14914,7 +15029,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL043")
+					(reference "#PWR0214")
 					(unit 1)
 				)
 			)
@@ -14931,7 +15046,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fdeaaf28-b2b2-477f-b8aa-a2b24a1515ca")
-		(property "Reference" "#PWRL044"
+		(property "Reference" "#PWR0215"
 			(at 386.08 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14991,7 +15106,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL044")
+					(reference "#PWR0215")
 					(unit 1)
 				)
 			)
@@ -15009,7 +15124,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4e44e60d-f6b5-473e-a34b-37bb3a84941b")
-		(property "Reference" "#PWRL045"
+		(property "Reference" "#PWR0216"
 			(at 368.3 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -15069,7 +15184,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL045")
+					(reference "#PWR0216")
 					(unit 1)
 				)
 			)
@@ -15087,7 +15202,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "17625ccf-ff02-4e87-b371-99bfb7224a9a")
-		(property "Reference" "#PWRL046"
+		(property "Reference" "#PWR0217"
 			(at 353.06 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -15148,7 +15263,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL046")
+					(reference "#PWR0217")
 					(unit 1)
 				)
 			)
@@ -15166,7 +15281,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3da3d101-aad4-49b0-92b5-01f931fc21dd")
-		(property "Reference" "#PWRL047"
+		(property "Reference" "#PWR0218"
 			(at 353.06 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -15227,7 +15342,7 @@
 		(instances
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
-					(reference "#PWRL047")
+					(reference "#PWR0218")
 					(unit 1)
 				)
 			)
@@ -16056,5 +16171,163 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "11edc88f-fb22-4155-ac1c-bca6afa6a1b3")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 289.56 52.07 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88048c43-a6c7-447e-ba66-58d804c87c97")
+		(property "Reference" "#FLG0011"
+			(at 289.56 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 293.116 52.07 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 289.56 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 289.56 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cf147c0a-3ba9-40cc-80cd-dddea2acef55")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
+					(reference "#FLG0011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 55.88 91.44 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bc97e5c8-6f12-42c2-bb21-900391c8aa7c")
+		(property "Reference" "#FLG0012"
+			(at 55.88 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 59.436 91.44 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 55.88 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 55.88 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1043ddbf-5297-4286-8954-b3f54d454c12")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/98fdc178-eefd-4be8-9dd9-2e8e88071936"
+					(reference "#FLG0012")
+					(unit 1)
+				)
+			)
+		)
 	)
 )
