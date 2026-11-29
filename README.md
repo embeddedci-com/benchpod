@@ -33,6 +33,7 @@ pcb/
     fp-lib-table                 #   Footprint library references
     sym-lib-table                #   Symbol library references
   benchpod-digital/              # KiCad project for the digital-only board (same sheet layout)
+  wifi-bridge/                   # KiCad project for the Wi-Fi bridge (Ethernet to Wi-Fi, USB-C powered)
   libs/                          # Shared symbol, footprint, and 3D-model libraries
 
 spice/                           # LTspice / ngspice simulations for the analog front ends
@@ -81,6 +82,15 @@ module (or both older): the DAC lines on the flat cable are swapped.
 One firmware runs on all v3 and v4 boards. The pod's own current needs firmware newer than 3.5.1.
 The v3-r2 board needs firmware newer than 3.9.4: older firmware runs it as a v3-r1 and its DAC
 outputs and ±12 V stay off.
+
+## Wi-Fi bridge
+
+`pcb/wifi-bridge` is a small ESP32-WROOM-32E board that puts a BenchPod on Wi-Fi through its RJ45
+port. It is powered over USB-C (power only), flashed once over a Tag-Connect TC2030 (ESP-Prog
+pinout) and updated by the pod over Ethernet afterwards. The silkscreen says "WiFi Bridge rev3".
+Rev3 replaces the 3.3 V buck with a forced-PWM TLV62569A and adds a ferrite pi filter at the USB-C
+input, to keep the buck's switching noise off the cables. `tools/export_jlc.py` writes the gerbers,
+BOM and placement files for JLCPCB.
 
 ---
 

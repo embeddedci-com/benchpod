@@ -1,0 +1,915 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f728d885-9b4e-5f80-bfae-05613b22dca6")
+	(paper "A3")
+	(title_block
+		(title "BenchPod Wi-Fi bridge")
+		(date "2026-10-28")
+		(rev "2")
+		(company "EmbeddedCI")
+	)
+	(lib_symbols)
+	(text "BenchPod Wi-Fi bridge: ESP32-WROOM-32E Ethernet-to-Wi-Fi bridge, powered over USB-C (power only).\nFlashed once over Tag-Connect (ESP-Prog); managed and updated over Ethernet afterwards.\nSheets connect through hierarchical pins (wired here); supplies are global power symbols."
+		(exclude_from_sim no)
+		(at 40.64 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "49e43147-f018-5130-87d7-6c5cc9fee52c")
+	)
+	(sheet
+		(at 264.16 101.6)
+		(size 63.5 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0f4e305a-d245-5bbb-90c3-6938aba3e088")
+		(property "Sheetname" "Ethernet PHY and RJ45"
+			(at 264.16 100.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ethernet.kicad_sch"
+			(at 264.16 158.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "RMII_TXD0" input
+			(at 264.16 109.22 180)
+			(uuid "68e8be89-fcef-4e89-a387-c44a78376ae1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_TXD1" input
+			(at 264.16 111.76 180)
+			(uuid "86335e50-e5fa-4fb3-b2a5-b00fd9bcab31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_TX_EN" input
+			(at 264.16 114.3 180)
+			(uuid "b10b2fae-f113-4bb8-99fb-c8cd2f5ce7e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_RXD0" output
+			(at 264.16 116.84 180)
+			(uuid "6e5d1c15-7456-4e45-acfb-664955f01f8c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_RXD1" output
+			(at 264.16 119.38 180)
+			(uuid "a46f06d8-d3a0-4eb1-aacd-09f26fd15196")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_CRS_DV" output
+			(at 264.16 121.92 180)
+			(uuid "0efd1dae-0f49-456b-bcd2-73f2443b64cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_MDC" input
+			(at 264.16 124.46 180)
+			(uuid "31f5a7c5-1562-48c6-9454-ed99e64e4754")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_MDIO" bidirectional
+			(at 264.16 127 180)
+			(uuid "f6c278dc-7ca4-402b-a2ef-0a06726319ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PHY_CLKIN" input
+			(at 264.16 129.54 180)
+			(uuid "7f93a079-4aad-4cb1-8bfe-74b627565175")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PHY_NRST" input
+			(at 264.16 132.08 180)
+			(uuid "7b738f31-2a68-4a61-81fd-e7b9943a75d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40.64 101.6)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "259976ec-623c-550a-8e17-02d053ec0734")
+		(property "Sheetname" "Programming and buttons"
+			(at 40.64 100.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "programming.kicad_sch"
+			(at 40.64 127.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ESP_EN" output
+			(at 91.44 109.22 0)
+			(uuid "f2f7d54f-ebb5-42ec-b716-ef6a52085b59")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ESP_BOOT" output
+			(at 91.44 111.76 0)
+			(uuid "dba0b3aa-840f-41f7-9fc6-dec072235ccd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ESP_TXD0" input
+			(at 91.44 114.3 0)
+			(uuid "63c890b9-51d8-4f2d-9668-786f849bd011")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ESP_RXD0" output
+			(at 91.44 116.84 0)
+			(uuid "22107273-7354-420e-9248-ff0172b28ed5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 139.7 101.6)
+		(size 63.5 55.88)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4")
+		(property "Sheetname" "ESP32 module and RMII clock"
+			(at 139.7 100.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "esp32.kicad_sch"
+			(at 139.7 158.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ESP_EN" bidirectional
+			(at 139.7 109.22 180)
+			(uuid "446ca9b6-d2ba-471f-8f7e-cbfee39e71d4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ESP_BOOT" bidirectional
+			(at 139.7 111.76 180)
+			(uuid "682a493c-0496-49fd-8f12-dd2e618862ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ESP_TXD0" output
+			(at 139.7 114.3 180)
+			(uuid "0271aa6c-bab6-40e5-9b91-0fed219c36e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ESP_RXD0" input
+			(at 139.7 116.84 180)
+			(uuid "e9519a2a-9477-4118-9ca3-67386b8646a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RMII_TXD0" output
+			(at 203.2 109.22 0)
+			(uuid "e9b371ee-cc9b-4fba-a6cf-5b0fb25b67e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_TXD1" output
+			(at 203.2 111.76 0)
+			(uuid "ea976170-8b92-453b-9ba0-5027fd86c4fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_TX_EN" output
+			(at 203.2 114.3 0)
+			(uuid "92058d80-3bac-4027-8c91-926d1c98bab0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_RXD0" input
+			(at 203.2 116.84 0)
+			(uuid "6daa56e8-ba11-4ada-b572-9c450b3c6ddf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_RXD1" input
+			(at 203.2 119.38 0)
+			(uuid "9b895e88-b504-4503-ba0d-e88251a7d441")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_CRS_DV" input
+			(at 203.2 121.92 0)
+			(uuid "c2afe43e-414b-4f04-bbee-75dafb4a2e9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_MDC" output
+			(at 203.2 124.46 0)
+			(uuid "09645c88-17bf-4100-90d1-31f5ca80f37e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RMII_MDIO" bidirectional
+			(at 203.2 127 0)
+			(uuid "50dd552c-d27e-47d4-a80e-f51dd90af7c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PHY_CLKIN" output
+			(at 203.2 129.54 0)
+			(uuid "7c2cd66c-fec3-4b07-bf61-25163e33dc27")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PHY_NRST" output
+			(at 203.2 132.08 0)
+			(uuid "a6984035-6126-4e16-965c-a191b8cb4258")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 40.64 45.72)
+		(size 50.8 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d")
+		(property "Sheetname" "Power: USB-C in, 3.3 V"
+			(at 40.64 45.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 40.64 71.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+	(label "ESP_EN"
+		(at 96.52 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "672dee5e-6f92-4025-9a96-02fcbd6d7b58")
+	)
+	(label "ESP_BOOT"
+		(at 96.52 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "52d7c177-aad4-4ef8-b867-d88aaf56e74a")
+	)
+	(label "ESP_TXD0"
+		(at 96.52 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "253386b3-345f-4845-a940-a716ee8e8063")
+	)
+	(label "ESP_RXD0"
+		(at 96.52 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "135969a3-9527-4d60-b129-a70c1edd9e83")
+	)
+	(label "RMII_TXD0"
+		(at 210.82 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e5887c9-bfc9-4151-b07b-178c0384ee4b")
+	)
+	(label "RMII_TXD1"
+		(at 210.82 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a19614f-76a5-4813-8675-108621f8ac57")
+	)
+	(label "RMII_TX_EN"
+		(at 210.82 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5409c467-349e-45d0-80eb-1868b90ac687")
+	)
+	(label "RMII_RXD0"
+		(at 210.82 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "82f7b8be-cd7e-4870-88dc-1dd649bd743a")
+	)
+	(label "RMII_RXD1"
+		(at 210.82 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8516b949-5ab8-47a4-9b9a-73f1502fd471")
+	)
+	(label "RMII_CRS_DV"
+		(at 210.82 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f928ace1-8de2-4cd9-aa15-e0fd1c680e6c")
+	)
+	(label "RMII_MDC"
+		(at 210.82 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c46579b1-bb63-46ab-ac96-d49749963498")
+	)
+	(label "RMII_MDIO"
+		(at 210.82 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9191bff3-9955-42be-88bc-8acaee4332b7")
+	)
+	(label "PHY_CLKIN"
+		(at 210.82 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "353b1df6-7475-4ae9-83fd-cff04b03bbf1")
+	)
+	(label "PHY_NRST"
+		(at 210.82 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f9ea3814-8bfc-4efb-a650-24282c2598c7")
+	)
+	(wire
+		(pts
+			(xy 91.44 109.22) (xy 96.52 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7edba203-afad-497a-89aa-e38d5a17fd32")
+	)
+	(wire
+		(pts
+			(xy 96.52 109.22) (xy 139.7 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edfbc6bc-1f22-44e9-9e74-ccb16f47fd24")
+	)
+	(wire
+		(pts
+			(xy 91.44 111.76) (xy 96.52 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a41c5cc-6a83-4fe7-b9c1-c70c5396db53")
+	)
+	(wire
+		(pts
+			(xy 96.52 111.76) (xy 139.7 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5dcc3172-1cda-417c-92f1-d5a518481634")
+	)
+	(wire
+		(pts
+			(xy 91.44 114.3) (xy 96.52 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f78a1cb2-9724-47b1-bead-e967f7d0ac92")
+	)
+	(wire
+		(pts
+			(xy 96.52 114.3) (xy 139.7 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92edfe01-9824-4e0c-bbef-b3adce6392ef")
+	)
+	(wire
+		(pts
+			(xy 91.44 116.84) (xy 96.52 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40211d30-50bf-4b2f-95fd-cc365815d5da")
+	)
+	(wire
+		(pts
+			(xy 96.52 116.84) (xy 139.7 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c44e942-dee9-458c-91de-5bb5faad629a")
+	)
+	(wire
+		(pts
+			(xy 203.2 109.22) (xy 210.82 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b87ab776-c6c6-42f3-81ce-ff536ebe0858")
+	)
+	(wire
+		(pts
+			(xy 210.82 109.22) (xy 264.16 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60360bcd-721a-4b9b-8ddf-a34832d0792a")
+	)
+	(wire
+		(pts
+			(xy 203.2 111.76) (xy 210.82 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe7bd9d0-6164-4973-8a33-cc65b8e3dc09")
+	)
+	(wire
+		(pts
+			(xy 210.82 111.76) (xy 264.16 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "176161bc-efa4-4d46-8602-b9e2d3015db7")
+	)
+	(wire
+		(pts
+			(xy 203.2 114.3) (xy 210.82 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12fe42bb-f197-47ed-ad50-1fa4247d0af2")
+	)
+	(wire
+		(pts
+			(xy 210.82 114.3) (xy 264.16 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2033746a-ddbc-44b3-8346-e0ed824271c8")
+	)
+	(wire
+		(pts
+			(xy 203.2 116.84) (xy 210.82 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6167a2d4-74a0-469d-b7dc-440b8bfdecd8")
+	)
+	(wire
+		(pts
+			(xy 210.82 116.84) (xy 264.16 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93ad5035-9284-45ce-a5fc-3bdef002a656")
+	)
+	(wire
+		(pts
+			(xy 203.2 119.38) (xy 210.82 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad1b6025-e5a9-4feb-b5ad-34d1dcd5ab3e")
+	)
+	(wire
+		(pts
+			(xy 210.82 119.38) (xy 264.16 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2bf5446-1f18-4f9b-8775-7051a890fb24")
+	)
+	(wire
+		(pts
+			(xy 203.2 121.92) (xy 210.82 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bb47baa-c5f1-4f35-8b22-c1f11d643570")
+	)
+	(wire
+		(pts
+			(xy 210.82 121.92) (xy 264.16 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29702015-e2aa-4f03-880f-8ed1415a9e4e")
+	)
+	(wire
+		(pts
+			(xy 203.2 124.46) (xy 210.82 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79dbed77-9d4b-4085-b509-4f847338dbef")
+	)
+	(wire
+		(pts
+			(xy 210.82 124.46) (xy 264.16 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe9ba0a4-b6e4-4d9c-8ec4-a395359e1168")
+	)
+	(wire
+		(pts
+			(xy 203.2 127) (xy 210.82 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eeabaa0a-269c-41d8-9c4a-2504adff11ed")
+	)
+	(wire
+		(pts
+			(xy 210.82 127) (xy 264.16 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1b1ebce-7f40-48a3-9264-7a40465d6184")
+	)
+	(wire
+		(pts
+			(xy 203.2 129.54) (xy 210.82 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "850c4137-5406-41b1-9db2-c8edf717faf5")
+	)
+	(wire
+		(pts
+			(xy 210.82 129.54) (xy 264.16 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "518b5523-1fda-41e3-a0c8-47bd72b1039f")
+	)
+	(wire
+		(pts
+			(xy 203.2 132.08) (xy 210.82 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31534d5f-8dd9-4cda-92a1-3b2ca8111b8a")
+	)
+	(wire
+		(pts
+			(xy 210.82 132.08) (xy 264.16 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b82458b9-db07-4071-97ba-9b4868556a2f")
+	)
+)

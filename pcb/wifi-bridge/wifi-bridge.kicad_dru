@@ -1,0 +1,17 @@
+(version 1)
+
+(rule "U1 SOT-563 0.5mm pitch"
+  (condition "A.intersectsCourtyard('U1') && B.intersectsCourtyard('U1')")
+  (constraint clearance (min 0.14mm)))
+
+(rule "J1 USB-C pads"
+  (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+  (constraint clearance (min 0.09mm)))
+
+(rule "Locating pegs J1 SW3 SW4"
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('SW3') || A.memberOfFootprint('SW4')) && B.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_clearance (min 0.07mm)))
+
+(rule "U4 module GND pads near edge"
+  (condition "A.memberOfFootprint('U4')")
+  (constraint edge_clearance (min 0.4mm)))
