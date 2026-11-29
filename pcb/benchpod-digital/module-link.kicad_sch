@@ -8811,14 +8811,13 @@
 		)
 		(uuid "c85e0b6c-7f38-4652-a7d9-87632f202bb9")
 	)
-	(hierarchical_label "MOD_DAC_SCLK"
-		(shape output)
+	(label "MOD_DAC_SCLK"
 		(at 96.52 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
 		(uuid "ce4b2ccd-92b5-4b47-b2e7-783a282573d4")
 	)
@@ -8911,14 +8910,13 @@
 		)
 		(uuid "dabda268-f565-4754-b418-70f3a7be9209")
 	)
-	(hierarchical_label "MOD_DAC_DIN"
-		(shape output)
+	(label "MOD_DAC_DIN"
 		(at 96.52 48.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
 		(uuid "09538585-17fd-4756-9399-b72f25e436a5")
 	)
@@ -9011,14 +9009,13 @@
 		)
 		(uuid "f29dd78d-c971-4725-a5c8-f0da4ced615c")
 	)
-	(hierarchical_label "MOD_DAC_SYNC"
-		(shape output)
+	(label "MOD_DAC_SYNC"
 		(at 96.52 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
 		(uuid "6dca83ce-0242-4c52-9e3d-1084cc852693")
 	)
