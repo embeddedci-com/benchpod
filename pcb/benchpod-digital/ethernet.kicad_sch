@@ -16146,6 +16146,17 @@
 		)
 		(uuid "8ed1639b-aa2c-4343-8222-ded400fed0cb")
 	)
+	(text "LED straps: R149 (LED1/REGOFF) and R139 (LED2/nINTSEL) 10k to GND\nset REGOFF=0 (internal 1.2 V regulator on) and nINTSEL=0 (REFCLKO,\n50 MHz from the PHY). LEDs are therefore active-high. Keep these pull-downs."
+		(exclude_from_sim no)
+		(at 328 56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a92a9cf2-c1b5-4b85-9c83-531e635fa1fe")
+	)
 	(text "LAN8742A PHY and RMII"
 		(exclude_from_sim no)
 		(at 14.54 30 0)
