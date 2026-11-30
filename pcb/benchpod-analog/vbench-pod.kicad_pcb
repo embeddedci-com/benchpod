@@ -72014,7 +72014,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7420334.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -72027,7 +72027,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "BAV21WS bypass across U62 (anode Out, cathode In): limits U62 reverse during ESD"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -72040,9 +72040,67 @@
 				)
 			)
 		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac0a886a-ebfa-4f4e-955e-14e2491014e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "BAV21WS"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75c7f922-2b27-45c7-b358-413a9b1f0c2a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC Part" "C7420334"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fe8e052-5fba-416d-b083-df60e340b6a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C7420334"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6fa6778-1d09-4fa9-b42c-1576287e24f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/912decfe-2152-478c-90a9-82a2e6c8d6ce/aebfb6a1-3cfc-4a28-9ddb-0e533dbb77ec")
 		(sheetname "/analog to digital v2/")
 		(sheetfile "analog-to-digital-v2.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -72214,6 +72272,17 @@
 			)
 			(layer "F.Fab")
 			(uuid "1f1a8491-a1bd-43bf-8632-700ea4af37db")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.85 270)
+			(layer "F.Fab")
+			(uuid "fc6c0b8f-1e25-4022-812a-1c9a7df91766")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
 		)
 		(pad "1" smd roundrect
 			(at -1.05 0 270)
@@ -77691,7 +77760,7 @@
 		(layer "F.Cu")
 		(uuid "ee242f5b-32f9-4b66-a8f6-b23b346d8a07")
 		(at 77.464 31.62 90)
-		(descr "PowerDI-123, pads per Diodes DS36625 Suggested Pad Layout Type B: X=1.05 Y=1.5 G=2.0 X1=4.1")
+		(descr "PowerDI-123 Type B (AL5809), pads per Diodes DS36625 Suggested Pad Layout: X=1.05 Y=1.5 G=2.0 X1=4.1. Body per package outline B=2.80 x C=1.78. Pin 1 = IN (dot), pin 2 = OUT; no band (not a diode).")
 		(property "Reference" "U62"
 			(at 0 -2.2 90)
 			(layer "F.SilkS")
@@ -77715,7 +77784,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C2678648.pdf"
+		(property "Datasheet" ""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -77726,7 +77795,7 @@
 				)
 			)
 		)
-		(property "Description" "30 mA current limiter: keeps R81 within rating when a supply is wired straight to 4-20 mA IN"
+		(property "Description" ""
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -77745,95 +77814,39 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Manufacturer" "Diodes Incorporated"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "87d0082c-b93e-4e02-915f-61007ec27cca")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "AL5809-30QP1-7"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b9e0f7b0-5178-4008-b500-5803c85d4345")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" "C2678648"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "583a7c93-7365-4308-a301-9ccdae885339")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
 		(path "/912decfe-2152-478c-90a9-82a2e6c8d6ce/efda3c2f-1633-4b8f-9005-55ae9ce5230b")
 		(sheetname "/analog to digital v2/")
 		(sheetfile "analog-to-digital-v2.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.7 -1.02)
-			(end -0.7 -1.02)
+			(start -0.75 -1.04)
+			(end 0.75 -1.04)
 			(stroke
-				(width 0.25)
+				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "021bf92a-9c8b-4010-89a4-6295badd024b")
 		)
 		(fp_line
-			(start 0.7 1.02)
-			(end -0.7 1.02)
+			(start -0.75 1.04)
+			(end 0.75 1.04)
 			(stroke
-				(width 0.25)
+				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "36253fdf-29f2-4bfe-97e8-197ea33d51ec")
 		)
-		(fp_line
-			(start -0.51 1.02)
-			(end -0.51 -1.02)
-			(stroke
-				(width 0.25)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9a80c375-4517-4577-bb7b-62fdd1be5849")
-		)
 		(fp_circle
-			(center 1.85 -1.1)
-			(end 1.88 -1.1)
+			(center 1.525 -1.15)
+			(end 1.605 -1.15)
 			(stroke
-				(width 0.06)
+				(width 0.15)
 				(type solid)
 			)
 			(fill no)
@@ -77881,28 +77894,28 @@
 			(uuid "53e79364-723c-44df-8aae-8eeba6dfcab3")
 		)
 		(fp_line
-			(start 1.35 -0.8)
-			(end 1.35 0.8)
+			(start 0.9 -0.89)
+			(end 1.4 -0.39)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "219311f3-3dd4-4f20-899a-2daec4afb02b")
+			(uuid "cada94a5-fa19-4162-b830-4a27fc5cdc06")
 		)
 		(fp_line
-			(start -1.35 -0.8)
-			(end 1.35 -0.8)
+			(start -1.4 -0.89)
+			(end 0.9 -0.89)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "e4f505ab-0e09-45f0-9db4-3d0e1f63cd35")
+			(uuid "9a80c375-4517-4577-bb7b-62fdd1be5849")
 		)
 		(fp_line
-			(start 1.35 0.8)
-			(end -1.35 0.8)
+			(start 1.4 -0.39)
+			(end 1.4 0.89)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -77911,14 +77924,24 @@
 			(uuid "7d3b4342-8dbd-4b5f-ab35-bf19c4e89c43")
 		)
 		(fp_line
-			(start -1.35 0.8)
-			(end -1.35 -0.8)
+			(start 1.4 0.89)
+			(end -1.4 0.89)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "cada94a5-fa19-4162-b830-4a27fc5cdc06")
+			(uuid "e4f505ab-0e09-45f0-9db4-3d0e1f63cd35")
+		)
+		(fp_line
+			(start -1.4 0.89)
+			(end -1.4 -0.89)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "219311f3-3dd4-4f20-899a-2daec4afb02b")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 90)
@@ -104338,13 +104361,13 @@
 				(xy 103.961171 121.943076) (xy 103.952493 121.939029) (xy 103.95249 121.939028) (xy 103.952488 121.939027)
 				(xy 103.915297 121.934132) (xy 103.902901 121.9325) (xy 103.9029 121.9325) (xy 103.582291 121.9325)
 				(xy 103.551698 121.927654) (xy 103.528471 121.920107) (xy 103.48906 121.895957) (xy 103.280581 121.687478)
-				(xy 103.262375 121.662419) (xy 103.251287 121.640657) (xy 103.240499 121.595715) (xy 103.240499 121.254105)
-				(xy 103.240498 121.254093) (xy 103.240498 121.254092) (xy 103.233972 121.204513) (xy 103.215337 121.16455)
-				(xy 103.2068 121.134781) (xy 103.205411 121.123474) (xy 103.217082 121.063412) (xy 103.261828 121.021681)
-				(xy 103.261835 121.021678) (xy 103.268063 121.018774) (xy 103.3099 121.009499) (xy 103.536897 121.009499)
-				(xy 103.5369 121.009499) (xy 103.580052 121.003818) (xy 103.583762 121.003575) (xy 103.586478 121.002973)
-				(xy 103.586487 121.002972) (xy 103.586488 121.002972) (xy 103.67858 120.960028) (xy 103.695316 120.952224)
-				(xy 103.755914 120.891624) (xy 103.780966 120.873424) (xy 103.792853 120.867367) (xy 103.853281 120.857797)
+				(xy 103.262375 121.662419) (xy 103.251287 121.640657) (xy 103.240499 121.595715) (xy 103.240499 121.309291)
+				(xy 103.245343 121.278702) (xy 103.25289 121.255471) (xy 103.277039 121.216062) (xy 103.443523 121.049578)
+				(xy 103.468575 121.031377) (xy 103.490342 121.020287) (xy 103.533674 121.009885) (xy 103.533663 121.009711)
+				(xy 103.534676 121.009644) (xy 103.535283 121.009499) (xy 103.536897 121.009499) (xy 103.5369 121.009499)
+				(xy 103.580052 121.003818) (xy 103.583763 121.003575) (xy 103.586478 121.002973) (xy 103.586487 121.002972)
+				(xy 103.586488 121.002972) (xy 103.645137 120.975622) (xy 103.695316 120.952224) (xy 103.755914 120.891624)
+				(xy 103.780966 120.873424) (xy 103.792853 120.867367) (xy 103.853281 120.857797)
 			)
 		)
 		(filled_polygon
@@ -106501,7 +106524,7 @@
 				(xy 98.412159 121.861257) (xy 98.412156 121.86124) (xy 98.40194 121.809879) (xy 98.400038 121.790566)
 				(xy 98.400038 121.771439) (xy 98.40194 121.752126) (xy 98.405077 121.736353) (xy 98.412157 121.700761)
 				(xy 98.412159 121.700749) (xy 98.412159 121.361256) (xy 98.412157 121.361244) (xy 98.40194 121.309879)
-				(xy 98.400038 121.290566) (xy 98.400038 121.271439) (xy 98.40194 121.252126) (xy 98.411195 121.205598)
+				(xy 98.400038 121.290566) (xy 98.400038 121.271439) (xy 98.40194 121.252126) (xy 98.405812 121.232658)
 				(xy 98.412157 121.200761) (xy 98.412159 121.200749) (xy 98.412159 120.861256) (xy 98.412157 120.861244)
 				(xy 98.404134 120.82091) (xy 98.404133 120.820907) (xy 98.400526 120.802774) (xy 98.400525 120.80277)
 				(xy 98.366685 120.752126) (xy 98.356211 120.736451) (xy 98.356207 120.736448) (xy 98.34093 120.72624)
