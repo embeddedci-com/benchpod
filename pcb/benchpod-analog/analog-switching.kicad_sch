@@ -4603,6 +4603,17 @@
 			)
 		)
 	)
+	(global_label "ANA_5V5_PG"
+		(shape input)
+		(at 111.76 80.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3a26ba35-cb04-47f0-90ef-a47ae1c89429")
+	)
 	(label "CAL1"
 		(at 48.26 74.93 0)
 		(effects
@@ -4978,10 +4989,6 @@
 	(no_connect
 		(at 111.76 77.47)
 		(uuid "eed5891b-4cae-4662-a3a3-0015eb0a623c")
-	)
-	(no_connect
-		(at 111.76 80.01)
-		(uuid "abb2e8e5-9452-41de-8e68-3674546e07a1")
 	)
 	(label "LOW_RANGE"
 		(at 114.3 82.55 0)

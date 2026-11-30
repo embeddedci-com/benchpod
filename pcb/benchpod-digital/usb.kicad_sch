@@ -11815,6 +11815,17 @@
 			)
 		)
 	)
+	(hierarchical_label "INA3_ALERT"
+		(shape output)
+		(at 278.13 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e0fa391d-1aa5-4a70-8909-9297e64c111a")
+	)
 	(hierarchical_label "CC_SENSE1"
 		(shape input)
 		(at 127 35.56 0)
@@ -15404,10 +15415,6 @@
 				)
 			)
 		)
-	)
-	(no_connect
-		(at 278.13 175.26)
-		(uuid "67da4e4b-35f6-4f00-9878-19341cb5cc03")
 	)
 	(hierarchical_label "INA_SDA"
 		(shape input)

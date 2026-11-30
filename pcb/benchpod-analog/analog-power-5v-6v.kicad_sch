@@ -9648,6 +9648,17 @@
 			)
 		)
 	)
+	(global_label "ANA_5V5_PG"
+		(shape output)
+		(at 76.2 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fed009bc-0f65-4165-8509-ce85584dd1f8")
+	)
 	(label "5VA_BST"
 		(at 102.87 55.88 0)
 		(effects
@@ -10392,10 +10403,6 @@
 				)
 			)
 		)
-	)
-	(no_connect
-		(at 76.2 104.14)
-		(uuid "90ddd4c5-b579-4753-9175-0c0c59318cd1")
 	)
 	(symbol
 		(lib_id "power:GND")

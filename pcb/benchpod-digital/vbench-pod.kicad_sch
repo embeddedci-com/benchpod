@@ -11353,6 +11353,16 @@
 				(justify left top)
 			)
 		)
+		(pin "INA3_ALERT" output
+			(at 88.9 43.18 0)
+			(uuid "68394b60-e41c-4631-8d74-f37de0832d3d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "CC_SENSE1" input
 			(at 88.9 27.94 0)
 			(uuid "d609e17e-8d4e-420c-949a-f8141ffbea92")
@@ -11974,6 +11984,16 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "INA3_ALERT" input
+			(at 152.4 43.18 180)
+			(uuid "24af9a66-e3f1-4c31-9bec-850c5a611003")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "CC_SENSE1" bidirectional
@@ -15077,6 +15097,16 @@
 			(justify left bottom)
 		)
 		(uuid "d433f8fa-f2dc-4cd8-badf-28b9fb1c4a12")
+	)
+	(wire
+		(pts
+			(xy 88.9 43.18) (xy 152.4 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e42054b8-2575-436c-8bef-61f92f789c74")
 	)
 	(wire
 		(pts
