@@ -4613,7 +4613,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 81.28 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -5833,7 +5833,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 101.6 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -6646,7 +6646,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 91.44 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -7149,7 +7149,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 105.41 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9860,7 +9860,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 72.39 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -11641,7 +11641,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 80.01 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -16661,7 +16661,7 @@
 		)
 		(uuid "b44b5e83-3642-446c-9c1d-3974fb34b0ea")
 	)
-	(text "USART1 + SPI (ESP32_* labels): reserved, not connected on this board\nUSART2: header pins"
+	(text "PA9/PA10, PE10-PE14: free (no ESP32 on this board)\nUSART2: header pins"
 		(exclude_from_sim no)
 		(at 236 244 0)
 		(effects
@@ -16715,6 +16715,34 @@
 			(justify right)
 		)
 		(uuid "4ac535a6-5204-4f5c-9ce5-c6be7571816d")
+	)
+	(no_connect
+		(at 185.42 210.82)
+		(uuid "ac9effce-5a57-45f1-bd5d-9445d8a0c13b")
+	)
+	(no_connect
+		(at 185.42 213.36)
+		(uuid "0f024ac8-54c4-44cf-a71e-16b54f874986")
+	)
+	(no_connect
+		(at 185.42 215.9)
+		(uuid "a4ba58c0-54f9-43ea-a833-5ceaaaf4029e")
+	)
+	(no_connect
+		(at 185.42 218.44)
+		(uuid "8f87c6dc-bd23-42a2-a3be-0fef706188a0")
+	)
+	(no_connect
+		(at 185.42 220.98)
+		(uuid "93e8a626-0ff7-47b1-9594-ebf8a53c293c")
+	)
+	(no_connect
+		(at 228.6 162.56)
+		(uuid "6b41eccb-70fe-4a19-abb2-116dbce566aa")
+	)
+	(no_connect
+		(at 228.6 160.02)
+		(uuid "8d24bdbb-4fca-4c69-8fe3-60442ce12de2")
 	)
 	(no_connect
 		(at 185.42 60.96)
@@ -17891,56 +17919,6 @@
 			)
 		)
 	)
-	(label "ESP32_CTS"
-		(at 160.02 210.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b3c6d05c-404c-4e4c-9509-e24b86f6d169")
-	)
-	(label "ESP32_RTS"
-		(at 160.02 213.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dd50782a-cd7a-4a86-a9b6-6d2bc8250bf2")
-	)
-	(label "ESP32_SCLK"
-		(at 160.02 215.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "db2ff22e-4d79-40ec-98aa-a35f21b2c208")
-	)
-	(label "ESP32_MISO"
-		(at 160.02 218.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c5c00545-0d43-4aea-95d2-9ac54e4dd326")
-	)
-	(label "ESP32_MOSI"
-		(at 160.02 220.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "36964833-9c44-44da-8460-fb9287029b66")
-	)
 	(no_connect
 		(at 185.42 223.52)
 		(uuid "8672ae29-4dbb-4ae1-83ef-a5cf75882b77")
@@ -18588,26 +18566,6 @@
 			(justify left)
 		)
 		(uuid "ec6d8ae0-14f1-41dc-8c2c-a686b11ddac6")
-	)
-	(label "ESP32_RX"
-		(at 254 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "83e3277b-c11a-488d-8cc1-35ac39806bd6")
-	)
-	(label "ESP32_TX"
-		(at 254 160.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7472e833-bbaf-4c30-babd-d1dff5f1dc27")
 	)
 	(hierarchical_label "P_USB_D-"
 		(shape bidirectional)
@@ -22347,56 +22305,6 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 210.82) (xy 185.42 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea4ca054-baaf-4255-af9e-3b0670f5561a")
-	)
-	(wire
-		(pts
-			(xy 160.02 213.36) (xy 185.42 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50b192bc-dae9-4943-b59c-6ed2b1cb91c1")
-	)
-	(wire
-		(pts
-			(xy 160.02 215.9) (xy 185.42 215.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f64127d9-6e95-40c4-bb7b-05fc2d77ab1c")
-	)
-	(wire
-		(pts
-			(xy 160.02 218.44) (xy 185.42 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dea0d73a-cba4-4ad0-b09c-8bf5ec143544")
-	)
-	(wire
-		(pts
-			(xy 160.02 220.98) (xy 185.42 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b92d4d0-5e25-4598-9af1-1d56e1e0be40")
-	)
-	(wire
-		(pts
 			(xy 180.34 231.14) (xy 185.42 231.14)
 		)
 		(stroke
@@ -22574,26 +22482,6 @@
 			(type default)
 		)
 		(uuid "9b0f3d6c-7788-41b3-bf12-a70755ebe263")
-	)
-	(wire
-		(pts
-			(xy 228.6 162.56) (xy 254 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "939915cc-8f82-4ccd-a9d6-2b0330853749")
-	)
-	(wire
-		(pts
-			(xy 228.6 160.02) (xy 254 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5bade105-2897-49df-b19e-e0e8dafcd3d0")
 	)
 	(wire
 		(pts
