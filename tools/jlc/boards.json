@@ -1,0 +1,105 @@
+{
+  "_comment": "Board list for jlc-export. 'accepted' is the reviewed baseline: a check fails when something exceeds it. See README.md before editing.",
+  "defaults": {
+    "order_options": {
+      "material": "FR-4",
+      "surface_finish": "ENIG (CONFIRM)",
+      "surface_finish_policy": "Lead-free (RoHS) finish only. Never HASL with lead.",
+      "rohs_report": "yes (order it with the PCB)",
+      "assembly_side": "Top",
+      "quantity": "",
+      "solder_mask_color": "CONFIRM",
+      "silkscreen_color": "CONFIRM",
+      "via_covering": "CONFIRM",
+      "remove_order_number": "CONFIRM"
+    }
+  },
+  "boards": {
+    "analog": {
+      "title": "BenchPod analog board",
+      "dir": "pcb/benchpod-analog",
+      "pcb": "vbench-pod.kicad_pcb",
+      "schematic": "vbench-pod.kicad_sch",
+      "rev": "v4",
+      "silk_text": "BenchPod v4-Analog",
+      "pcba_type": "economic",
+      "optional": false,
+      "rotation_offsets": {},
+      "accepted": {
+        "drc_warnings": {},
+        "erc_warnings": {"pin_to_pin": 263},
+        "erc_errors": [
+          {"type": "power_pin_not_driven", "sheet": "/analog to digital v2/", "item": "Symbol #PWR0115 Pin 1 [Power input, Line]", "reason": "CONFIRM: reviewed?"},
+          {"type": "pin_not_driven", "sheet": "/digital to analog v2/", "item": "Symbol Q1 Pin 1 [B, Input, Line]", "reason": "CONFIRM: reviewed?"},
+          {"type": "pin_not_driven", "sheet": "/digital to analog v2/", "item": "Symbol Q1 Pin 3 [E, Input, Line]", "reason": "CONFIRM: reviewed?"}
+        ],
+        "parity_info": ["footprint_filters_mismatch"],
+        "parity_warnings": {"footprint_symbol_field_mismatch": 1}
+      },
+      "order_options": {}
+    },
+    "digital": {
+      "title": "BenchPod digital board",
+      "dir": "pcb/benchpod-digital",
+      "pcb": "vbench-pod.kicad_pcb",
+      "schematic": "vbench-pod.kicad_sch",
+      "rev": "v4",
+      "silk_text": "BenchPod v4-Digital",
+      "pcba_type": "economic",
+      "optional": false,
+      "rotation_offsets": {},
+      "accepted": {
+        "drc_warnings": {},
+        "erc_warnings": {"pin_to_pin": 396, "multiple_net_names": 18},
+        "erc_errors": [
+          {"type": "pin_not_driven", "sheet": "/Module link, bridge power/", "item": "Symbol USB2 Pin 2 [D-, Input, Line]", "reason": "CONFIRM: reviewed?"}
+        ],
+        "parity_info": ["footprint_filters_mismatch"],
+        "parity_warnings": {}
+      },
+      "order_options": {}
+    },
+    "wifi-bridge": {
+      "title": "Wi-Fi bridge board",
+      "dir": "pcb/wifi-bridge",
+      "pcb": "wifi-bridge.kicad_pcb",
+      "schematic": "wifi-bridge.kicad_sch",
+      "rev": "rev3",
+      "silk_text": "WiFi Bridge rev3",
+      "pcba_type": "standard",
+      "optional": false,
+      "rotation_offsets": {},
+      "accepted": {
+        "drc_warnings": {"silk_overlap": 9, "silk_over_copper": 10},
+        "erc_warnings": {},
+        "erc_errors": [],
+        "parity_info": [],
+        "parity_warnings": {}
+      },
+      "order_options": {
+        "pcba_note": "Standard assembly only (the ESP32-WROOM-32E module is not offered in economic assembly)."
+      }
+    },
+    "pogo-fixture": {
+      "title": "Flash fixture (pogo pin board)",
+      "dir": "pcb/benchpod-pogo-fixture",
+      "pcb": "benchpod-pogo-fixture.kicad_pcb",
+      "schematic": "benchpod-pogo-fixture.kicad_sch",
+      "rev": "rev3",
+      "silk_text": "rev 3",
+      "pcba_type": "standard",
+      "optional": true,
+      "rotation_offsets": {},
+      "accepted": {
+        "drc_warnings": {"silk_edge_clearance": 16},
+        "erc_warnings": {},
+        "erc_errors": [],
+        "parity_info": [],
+        "parity_warnings": {}
+      },
+      "order_options": {
+        "pcba_note": "CONFIRM: J1 is a through-hole header. Check that standard assembly takes it, or solder it by hand."
+      }
+    }
+  }
+}
