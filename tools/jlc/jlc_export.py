@@ -144,6 +144,8 @@ def check_git(rep, root, board, allow_dirty):
 def zone_snapshot(brd):
     snap = {}
     for z in brd.Zones():
+        if z.GetIsRuleArea():      # rule areas and keepouts are never filled
+            continue
         name = z.GetZoneName() or z.GetNetname() or '(no net)'
         for layer in z.GetLayerSet().Seq():
             filled = z.IsFilled()
