@@ -538,7 +538,7 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
         groups.setdefault((p['value'], p['fpname'], p['lcsc']), []).append(ref)
         rot = (p['rot'] + offsets.get(p['fpname'], 0)) % 360
         cpl.append([ref, '%.4fmm' % ((p['x'] - x0) / NM), '%.4fmm' % ((y1 - p['y']) / NM),
-                    'Bottom' if p['bottom'] else 'Top', '%g' % rot])
+                    'B' if p['bottom'] else 'T', '%g' % rot])
     bom_path = os.path.join(tmp_out, name + '-bom-jlc.csv')
     with open(bom_path, 'w', newline='') as f:
         w = csv.writer(f)
