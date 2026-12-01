@@ -119,7 +119,7 @@
       "schematic": "benchpod-pogo-fixture.kicad_sch",
       "rev": "rev3",
       "silk_text": "rev 3",
-      "pcba_type": "standard",
+      "pcba_type": "economic",
       "optional": true,
       "rotation_offsets": {
         "PinHeader_1x08_P2.54mm_Horizontal": 90
@@ -137,8 +137,10 @@
         "parity_warnings": {}
       },
       "order_options": {
-        "pcba_note": "JLC assembles all 9 parts, J1 (through-hole header) included. Check the through-hole fee in the quote; if it is high, drop J1 from the BOM and solder it by hand.",
-        "Via Covering": "the form's default (on 2 layers JLC offers Tented)"
+        "pcba_note": "JLC assembles all 9 parts, J1 (through-hole header) included. On the BOM page the pogo pin row comes unticked (JLC charges a special component fee of $0.08 per pin): tick it, or the board is built without pins.",
+        "Via Covering": "the form's default (on 2 layers JLC offers Tented)",
+        "Inspection Report": "None (own production tool, not sold)",
+        "_quote": "2026-12-01, 5 pcs: PCB $3.20, economic PCBA $25.44 (components $3.79, special components fee $3.52)"
       }
     }
   }
