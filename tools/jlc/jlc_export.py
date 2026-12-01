@@ -57,6 +57,11 @@ def natural_key(ref):
     return [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', ref)]
 
 
+def shown(path, root):
+    rel = os.path.relpath(path, root)
+    return path if rel.startswith('..') else rel
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -394,13 +399,15 @@ def check_side(rep, board, asm):
 def check_silk(rep, brd, board):
     want = board['silk_text']
     found = []
-    for d in brd.GetDrawings():
-        if hasattr(d, 'GetText') and brd.GetLayerName(d.GetLayer()) in ('F.SilkS', 'B.SilkS'):
-            found.append(d.GetText())
+
+    def texts(items):
+        for d in items:
+            if d.GetClass() == 'PCB_TEXT' and d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                found.append(pcbnew.Cast_to_PCB_TEXT(d).GetText())
+
+    texts(brd.GetDrawings())
     for fp in brd.GetFootprints():
-        for item in list(fp.GraphicalItems()):
-            if hasattr(item, 'GetText') and brd.GetLayerName(item.GetLayer()) in ('F.SilkS', 'B.SilkS'):
-                found.append(item.GetText())
+        texts(fp.GraphicalItems())
     hit = [t for t in found if want in t]
     if hit:
         rep.add('h', 'Silkscreen revision', True, ['found %r on a silkscreen layer' % hit[0]])
@@ -638,7 +645,7 @@ def order_sheet(board, cfg, facts, asm, gen, label):
     if facts['castellated']:
         lines.append('- Castellated pads: %d (tell JLC: castellated holes)' % facts['castellated'])
     if facts['slots']:
-        lines.append('- Plated or milled slots: %d' % facts['slots'])
+        lines.append('- Slotted holes: %d' % facts['slots'])
     lines += ['- Material: %s' % oo['material'],
               '- Surface finish: %s' % oo['surface_finish'],
               '- Finish policy: %s' % oo['surface_finish_policy'],
@@ -649,16 +656,18 @@ def order_sheet(board, cfg, facts, asm, gen, label):
               '- Remove order number: %s' % oo['remove_order_number'],
               '- Quantity: %s' % oo['quantity'], '',
               '## Assembly', '',
-              '- PCBA type: %s%s' % (board['pcba_type'], ' (%s)' % oo['pcba_note'] if oo.get('pcba_note') else ''),
+              '- PCBA type: %s%s' % (board['pcba_type'], '. ' + oo['pcba_note'] if oo.get('pcba_note') else ''),
               '- Assembly side: %s%s' % (oo['assembly_side'],
                                          ' (WARNING: %d assembled parts are on the bottom)' % nbottom if nbottom else ''),
               '- Assembled parts: %d (%d SMT, %d through-hole)' % (len(asm), nsmt, facts['tht']),
               '- Unique parts (BOM lines): %d' % len(gen['groups']),
               '- PCBA quantity: same as the PCB quantity, check it in JLC', '']
     for k, v in sorted(oo.items()):
-        if 'CONFIRM' in str(v):
+        if 'CONFIRM' in str(v) and k != 'pcba_note':
             confirm.append('%s: %s' % (k.replace('_', ' '), v))
-    if oz(outer).endswith('(CONFIRM)') or 'CONFIRM' in oz(outer):
+    if oo.get('pcba_note') and 'CONFIRM' in oo['pcba_note']:
+        confirm.append('PCBA type: ' + oo['pcba_note'])
+    if 'CONFIRM' in oz(outer):
         confirm.append('outer copper weight: %s' % oz(outer))
     lines += ['## Confirm before ordering', '']
     lines += ['- %s' % c for c in confirm] or ['- nothing']
@@ -731,7 +740,7 @@ def process(root, cfg, key, out_root, allow_dirty, now):
         shutil.rmtree(tmp, ignore_errors=True)
     print(rep.text())
     if ok_gen:
-        print('\nOutput: %s' % os.path.relpath(outdir, root))
+        print('\nOutput: %s' % shown(outdir, root))
         for fn in sorted(os.listdir(outdir)):
             print('  ' + fn)
         print('Counts: %d placed parts, %d BOM lines, %d unique LCSC, %d bottom parts'
@@ -744,7 +753,7 @@ def process(root, cfg, key, out_root, allow_dirty, now):
         with open(rp, 'w') as f:
             f.write('%s %s: checks failed at %s (commit %s%s)\n\n' % (key, label, now, head[:12], ', DIRTY' if dirty else ''))
             f.write(rep.text() + '\n')
-        print('\nChecks FAILED, no fab files written. Report: %s' % os.path.relpath(rp, root))
+        print('\nChecks FAILED, no fab files written. Report: %s' % shown(rp, root))
     return ok_gen
 
 
