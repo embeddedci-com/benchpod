@@ -6,7 +6,8 @@ Wi-Fi bridge board in a throw-away git repo; the real board files are never touc
 
 Expected: a clean copy passes; a copy with one zone fill removed fails check b; a copy with a
 changed LCSC field fails check e (and f is unaffected); a copy with an uncommitted file fails check a;
-exported gerbers with the copper pours stripped from one layer fail the pour check (part of check i).
+exported gerbers with the copper pours stripped from one layer fail the pour check, and a CPL or
+drill file with another origin than the gerbers fails the origin check (both part of check i).
 """
 import os
 import re
@@ -130,7 +131,7 @@ def dirty(tmp):
 def pour_scenario():
     """Exports a clean copy, then checks that the pour check accepts the real gerbers and rejects
     them once the filled areas of one layer are removed or cut down."""
-    name = '(iv) gerbers without their copper pour fail the pour check'
+    name = '(iv) missing copper pour or a wrong origin in the output fails check i'
     tmp = tempfile.mkdtemp(prefix='jlc-selftest-')
     try:
         make_repo(tmp)
@@ -162,6 +163,30 @@ def pour_scenario():
             cut = dict(text, **{'F.Cu': text.get('F.Cu', '').replace(biggest, '', 1)})
             if not any('F.Cu' in p for p in gerber_pour.pour_problems(area, cut)[0]):
                 problems.append('a layer that lost its largest filled area was accepted')
+            # coordinate frame: gerbers, drill files and CPL must share one origin
+            with zipfile.ZipFile(zips[0]) as z:
+                edge = [z.read(n).decode('latin1') for n in z.namelist() if '-Edge_Cuts.' in n][0]
+                drills = {n: z.read(n).decode('latin1') for n in z.namelist() if n.endswith('.drl')}
+            ext = gerber_pour.gerber_extents(edge)
+            cplf = [os.path.join(d, f) for d, _, fs in os.walk(os.path.join(tmp, 'fab')) for f in fs
+                    if f.endswith('-cpl-jlc.csv')][0]
+            rows = [l.split(',') for l in open(cplf).read().split('\n')[1:] if l]
+            cpl = [(r[0], float(r[1][:-2]), float(r[2][:-2])) for r in rows]
+            if 'share one origin' not in out:
+                problems.append('the export did not report the origin check')
+            if gerber_pour.frame_problems(edge, drills, cpl, ext)[0]:
+                problems.append('real files rejected by the origin check: %s'
+                                % gerber_pour.frame_problems(edge, drills, cpl, ext)[0])
+            if not sum(len(gerber_pour.drill_points(t)) for t in drills.values()):
+                problems.append('no holes read from the drill files')
+            shifted = (ext[0], ext[1], ext[2] + 2.2, ext[3] + 2.2)
+            if not gerber_pour.frame_problems(edge, drills, cpl, shifted)[0]:
+                problems.append('a CPL written 2.2 mm off the gerber origin was accepted')
+            if not gerber_pour.frame_problems(edge, {'x-PTH.drl': 'X%.3fY%.3f\n' % (ext[1] + 60, ext[3])}, cpl, ext)[0]:
+                problems.append('a drill file with another origin was accepted')
+            far = cpl + [('X1', ext[1] + 5, ext[2])]
+            if not gerber_pour.frame_problems(edge, drills, far, ext)[0]:
+                problems.append('a CPL part outside the gerber outline was accepted')
             missing = {l: t for l, t in text.items() if l != 'B.Cu'}
             if not any('B.Cu' in p for p in gerber_pour.pour_problems(area, missing)[0]):
                 problems.append('a missing copper gerber was accepted')

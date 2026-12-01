@@ -428,6 +428,10 @@ def board_facts(brd, pcb_path, proj, asm):
          'width': bb.GetWidth() / NM, 'height': bb.GetHeight() / NM,
          'copper_layers': brd.GetCopperLayerCount(),
          'thickness': brd.GetDesignSettings().GetBoardThickness() / NM}
+    # One coordinate frame for gerbers, drill files and the CPL: the board's drill/place file
+    # origin (0,0 = absolute page coordinates when it is not set), Y up.
+    aux = brd.GetDesignSettings().GetAuxOrigin()
+    f['origin'] = (aux.x, aux.y)
     f['zone_area'] = {}                      # filled zone area per copper layer, from the saved file
     for (_, layer), (_, _, area) in zone_snapshot(brd).items():
         f['zone_area'][layer] = f['zone_area'].get(layer, 0.0) + area
@@ -524,7 +528,7 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
     run(['kicad-cli', 'pcb', 'export', 'gerbers', '--layers', ','.join(layers), '--subtract-soldermask',
          '--no-x2', '--use-drill-file-origin', '-o', gdir + '/', pcb_path])
     run(['kicad-cli', 'pcb', 'export', 'drill', '--format', 'excellon', '--excellon-separate-th',
-         '--generate-map', '--map-format', 'gerberx2', '--drill-origin', 'absolute', '-u', 'mm',
+         '--generate-map', '--map-format', 'gerberx2', '--drill-origin', 'plot', '-u', 'mm',
          '-o', gdir + '/', pcb_path])
     zpath = os.path.join(tmp_out, name + '-gerbers.zip')
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -534,7 +538,7 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
             z.write(os.path.join(gdir, fn), fn)
     shutil.rmtree(gdir)
 
-    x0, y1 = facts['bbox'][0], facts['bbox'][3]
+    x0, y1 = facts['origin']                 # same frame as the gerbers (--use-drill-file-origin)
     offsets = board.get('rotation_offsets', {})
     groups = OrderedDict()
     cpl = []
@@ -584,11 +588,16 @@ def check_outputs(rep, tmp_out, gen, facts, asm):
     if set(bom_refs) != set(cpl_refs):
         problems.append('BOM and CPL designators differ: only in BOM %s, only in CPL %s'
                         % (sorted(set(bom_refs) - set(cpl_refs)), sorted(set(cpl_refs) - set(bom_refs))))
-    w, h = facts['width'], facts['height']
+    ox, oy = facts['origin']
+    bl, bt, br, bb_ = facts['bbox']
+    xmin, xmax, ymin, ymax = (bl - ox) / NM, (br - ox) / NM, (oy - bb_) / NM, (oy - bt) / NM
+    cpl_xy = []
     for row in cpl_rows[1:]:
         x, y = float(row[1][:-2]), float(row[2][:-2])
-        if not (-0.01 <= x <= w + 0.01 and -0.01 <= y <= h + 0.01):
-            problems.append('CPL %s at (%.2f, %.2f) is outside the board outline %.2f x %.2f' % (row[0], x, y, w, h))
+        cpl_xy.append((row[0], x, y))
+        if not (xmin - 0.01 <= x <= xmax + 0.01 and ymin - 0.01 <= y <= ymax + 0.01):
+            problems.append('CPL %s at (%.2f, %.2f) is outside the board outline x %.2f..%.2f, y %.2f..%.2f'
+                            % (row[0], x, y, xmin, xmax, ymin, ymax))
     with zipfile.ZipFile(gen['zip']) as z:
         names = z.namelist()
         sizes = {i.filename: i.file_size for i in z.infolist()}
@@ -606,6 +615,11 @@ def check_outputs(rep, tmp_out, gen, facts, asm):
             hits = [n for n in names if ('-%s.' % layer.replace('.', '_')) in n]
             if hits:
                 gtext[layer] = z.read(hits[0]).decode('latin1')
+        edge = [n for n in names if '-Edge_Cuts.' in n]
+        edge_text = z.read(edge[0]).decode('latin1') if edge else ''
+        drills = {n: z.read(n).decode('latin1') for n in names if n.endswith('.drl')}
+    frame_bad, frame_info = gerber_pour.frame_problems(edge_text, drills, cpl_xy, (xmin, xmax, ymin, ymax))
+    problems += frame_bad
     copper_zones = {l: a for l, a in facts['zone_area'].items() if l.endswith('.Cu')}
     pour_bad, pour_info = gerber_pour.pour_problems(copper_zones, gtext)
     problems += pour_bad
@@ -622,7 +636,8 @@ def check_outputs(rep, tmp_out, gen, facts, asm):
     rep.add('i', 'Output cross-check (BOM, CPL, gerbers, drills)', not problems,
             problems or ['%d BOM designators = %d CPL rows, all inside the outline; %d files in the gerber zip'
                          % (len(bom_refs), len(cpl_rows) - 1, len(names)),
-                         'copper pours are in the gerbers: ' + (', '.join(pour_info) or 'no zones')])
+                         'copper pours are in the gerbers: ' + (', '.join(pour_info) or 'no zones'),
+                         frame_info])
     ok_j = check_bom_match(rep, gen, bom_rows)
     return not problems and ok_j
 

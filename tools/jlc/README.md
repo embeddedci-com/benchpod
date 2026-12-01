@@ -32,7 +32,7 @@ All checks run before any fab file is written. One FAIL means exit code 1, no fa
 | f | BOM completeness | An assembled footprint (not DNP, not excluded from BOM, has pads, not excluded from position files) has no LCSC number matching `C<digits>`. Parts that are not assembled, such as mounting holes and test pads, must be marked exclude-from-BOM in KiCad. |
 | g | Assembly side | Economic assembly with any assembled part on the bottom. For standard boards the number of bottom parts is reported. |
 | h | Silkscreen | The `silk_text` from `boards.json` is not on F.SilkS or B.SilkS. |
-| i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip; on every copper layer the filled copper area in the gerber is at least the filled zone area in the board file (2% tolerance), so a pour that did not reach the gerbers fails. Only then the files move to the output folder. |
+| i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip; on every copper layer the filled copper area in the gerber is at least the filled zone area in the board file (2% tolerance), so a pour that did not reach the gerbers fails. Gerbers, drill files and CPL must share one origin (the board's drill/place file origin, or absolute coordinates when none is set): the outline in the gerbers must sit where the CPL's frame puts it, and every hole and every CPL position must lie inside that outline. Only then the files move to the output folder. |
 | j | Schematic BOM and PCB BOM match | The BOM exported from the schematic and the JLC BOM built from the PCB list the same assembled designators with the same LCSC number, and the same quantity per LCSC number. |
 
 ## Output
@@ -72,7 +72,8 @@ Never raise a number just to get a pass: look at the new items first.
 ## Self test
 
 `python3 tools/jlc/selftest.py` (it starts the tool with KiCad's Python itself) proves on temporary
-copies that a missing zone fill, a changed LCSC field and a dirty git state each make the export fail.
+copies that a missing zone fill, a changed LCSC field and a dirty git state each make the export fail,
+and that a missing copper pour or a mismatched origin in the output files is caught.
 
 ## Not covered here
 

@@ -4,6 +4,9 @@ The zone-fill check (b) proves the saved board file has current fills. This prov
 reached the gerber files: for every copper layer, the area of the filled regions (G36/G37) in the
 gerber must be at least the filled zone area of that layer in the board file.
 
+Also the coordinate-frame check: gerbers, drill files and the CPL must share one origin, or JLC
+shows the holes or the parts shifted against the copper.
+
 No KiCad imports here, so the self-test can use it too.
 """
 import re
@@ -77,3 +80,48 @@ def pour_problems(zone_area, gerber_text):
         else:
             info.append('%s %.0f mm2' % (layer, want))
     return problems, info
+
+
+def gerber_extents(text):
+    """(xmin, xmax, ymin, ymax) in mm of all coordinates in a gerber file, or None."""
+    m = re.search(r'%FSLAX(\d)(\d)Y(\d)(\d)\*%', text)
+    if not m:
+        return None
+    scale = 10.0 ** int(m.group(2))
+    unit = 25.4 if '%MOIN*%' in text else 1.0
+    pts = [(int(x) / scale * unit, int(y) / scale * unit) for x, y in re.findall(r'X(-?\d+)Y(-?\d+)D0?[12]\*', text)]
+    if not pts:
+        return None
+    return (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
+
+
+def drill_points(text):
+    """Hole positions in mm from an Excellon file written with decimal coordinates."""
+    unit = 25.4 if re.search(r'^INCH', text, re.M) else 1.0
+    return [(float(x) * unit, float(y) * unit) for x, y in re.findall(r'X(-?\d+\.\d+)Y(-?\d+\.\d+)', text)]
+
+
+def frame_problems(edge_text, drill_texts, cpl_xy, expected, tol=0.2):
+    """edge_text: the Edge.Cuts gerber. drill_texts: {file name: content}. cpl_xy: [(ref, x, y)].
+    expected: (xmin, xmax, ymin, ymax) of the board outline in the frame the CPL was written in.
+    Returns (problems, info line)."""
+    problems = []
+    ext = gerber_extents(edge_text)
+    if ext is None:
+        return ['Edge.Cuts gerber has no coordinates, cannot check the origin'], ''
+    for label, got, want in zip(('left', 'right', 'bottom', 'top'), ext, expected):
+        if abs(got - want) > tol:
+            problems.append('origin mismatch: board %s edge is at %.3f mm in the gerbers but at %.3f mm in the '
+                            'frame of the CPL' % (label, got, want))
+    xmin, xmax, ymin, ymax = ext
+    for name, text in sorted(drill_texts.items()):
+        out = [p for p in drill_points(text) if not (xmin - tol <= p[0] <= xmax + tol and ymin - tol <= p[1] <= ymax + tol)]
+        if out:
+            problems.append('%s: %d holes lie outside the board outline of the gerbers (first at %.3f, %.3f): '
+                            'the drill file uses another origin' % (name, len(out), out[0][0], out[0][1]))
+    out = [c for c in cpl_xy if not (xmin - tol <= c[1] <= xmax + tol and ymin - tol <= c[2] <= ymax + tol)]
+    if out:
+        problems.append('CPL: %d parts lie outside the board outline of the gerbers (first %s at %.3f, %.3f)'
+                        % (len(out), out[0][0], out[0][1], out[0][2]))
+    return problems, ('gerbers, drill files and CPL share one origin: outline x %.3f..%.3f, y %.3f..%.3f mm'
+                      % ext)
