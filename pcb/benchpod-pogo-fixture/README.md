@@ -51,3 +51,25 @@ SWCLK and NRST, and a UART receive channel on POD_TX. A loop on the controller t
 3. Flashes the pod over SWD.
 4. Reads the self-test result and shows pass or fail.
 5. Waits for the current to drop when the pod comes off.
+
+## Rules for using it safely
+
+All eight pogo pins are the same height, so ground does not make contact before 5 V and the
+signals. Follow these rules, and build them into the controller's loop:
+
+- **Power only with the lever down.** Switch POD_5V on after the lever is down (an operator key or
+  a lever switch) and off before the lever goes up. Do not leave it on while a pod goes on or comes
+  off: step 1 above should wait for that signal instead of keeping power on.
+- **Limit the current to less than 1.5 A.** P7 is the only 5 V pin and one pogo pin is rated 1.5 A.
+- **Keep SWDIO, SWCLK, NRST and the UART released** until 5 V is stable, and release them again
+  before power goes off.
+- **No USB-C on the pod while it is in the fixture.** POD_5V reaches the pod before its input
+  eFuse, on the same node as the USB-C VBUS pins, so a connected cable puts two supplies in parallel.
+- **Mark pin 1 on the J1 cable.** J1 is an open 1x8 header without a key. Plugged in backwards,
+  5 V (pin 8) meets GND (pin 1).
+- **Handle with ESD care.** On the v4 pod the NRST pad goes straight to the MCU's reset pin with
+  only a 100 nF capacitor, so the fixture is where that pin is exposed. Add a series resistor in the
+  fixture's NRST wire if it needs more protection.
+
+Reset timing on v4: a reset pulse on NRST should last at least 100 µs, then wait at least 5 ms
+before talking to the pod.
