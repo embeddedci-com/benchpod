@@ -7,7 +7,7 @@
 	(title_block
 		(title "BenchPod Wi-Fi bridge")
 		(date "2026-10-28")
-		(rev "2")
+		(rev "3")
 		(company "EmbeddedCI")
 	)
 	(lib_symbols
@@ -2883,7 +2883,7 @@
 		)
 		(uuid "973f0382-7cad-42ce-ae44-b1e1046c805f")
 	)
-	(text "Power only: D+/D- not connected. CC1/CC2 5.1k: sink, the source supplies 5 V.\nShield to GND through R3 (0R). C1 (4.7 nF) stays fitted: for an RC test, change R3 to 1M by hand.\nD1 clamps VBUS. FB1 is 0R; a BLM18KG601SN1D ferrite fits the same pads if EMC needs it."
+	(text "Power only: D+/D- not connected. CC1/CC2 5.1k: sink, the source supplies 5 V.\nShield to GND through R3 (0R). C1 (4.7 nF) stays fitted: for an RC test, change R3 to 1M by hand.\nD1 clamps VBUS. FB1 is the 220 ohm 0805 ferrite bead (MPZ2012S221A) of the input pi filter."
 		(exclude_from_sim no)
 		(at 17.54 125.57 0)
 		(effects
@@ -7458,7 +7458,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2930327"
+		(property "LCSC" "C2759283"
 			(at 142.24 67.31 0)
 			(hide yes)
 			(show_name no)
