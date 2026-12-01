@@ -1,0 +1,79 @@
+# JLCPCB export (tools/jlc)
+
+One command turns a board into the files JLCPCB needs, after a set of safety checks. The tool only
+reads the KiCad files. It never saves or changes them: the checks run on temporary copies.
+
+```bash
+tools/jlc/jlc-export --list                  # boards and their PCBA type
+tools/jlc/jlc-export wifi-bridge             # one board
+tools/jlc/jlc-export analog digital          # several
+tools/jlc/jlc-export all                     # every board that is not optional
+tools/jlc/jlc-export pogo-fixture            # optional boards only run when named
+tools/jlc/jlc-export analog --allow-dirty    # trial run with uncommitted changes (marked DIRTY)
+tools/jlc/jlc-export analog --out /some/dir  # default output is fab/ at the repo root
+```
+
+`jlc-export` is a small shell wrapper. It finds a Python that has KiCad's `pcbnew` module (the one
+bundled with KiCad on macOS, or set `KICAD_PYTHON`) and runs `jlc_export.py`. `kicad-cli` must be on
+the PATH. There are no checks you can switch off.
+
+## Checks
+
+All checks run before any fab file is written. One FAIL means exit code 1, no fab files, and a
+`checks-failed.txt` in `fab/<board>/`.
+
+| | Check | What fails it |
+|---|---|---|
+| a | Git | Uncommitted or untracked changes in the board folder or `pcb/libs`. `--allow-dirty` lets it pass and puts DIRTY in the folder name, every file name and the manifest. |
+| b | Zone fill | A zone is not filled in the saved file, or its filled area differs from a fresh refill by more than 0.5% (or 1 mm2). Refill (B) and save in KiCad. Rule areas are skipped. |
+| c | DRC | Any error, any unconnected item, any schematic-parity issue that is not listed as informational, or more warnings of a type than the accepted baseline. Violations excluded in KiCad's DRC dialog are ignored and listed. |
+| d | ERC | Any error that is not in the accepted list, or more warnings of a type than the baseline. |
+| e | Schematic vs PCB | LCSC field, DNP, exclude-from-BOM or value differs between the schematic and the PCB footprint, or a reference exists on one side only (board-only footprints are fine). |
+| f | BOM completeness | An assembled footprint (not DNP, not excluded from BOM, has pads, not excluded from position files) has no LCSC number matching `C<digits>`. Parts that are not assembled, such as mounting holes and test pads, must be marked exclude-from-BOM in KiCad. |
+| g | Assembly side | Economic assembly with any assembled part on the bottom. For standard boards the number of bottom parts is reported. |
+| h | Silkscreen | The `silk_text` from `boards.json` is not on F.SilkS or B.SilkS. |
+| i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip. Only then the files move to the output folder. |
+
+## Output
+
+`fab/<board>/<revision>[-DIRTY]/` (the `fab/` folder is not tracked by git):
+
+- `<board>-<rev>-gerbers.zip`: gerbers and drill files (same options as the old Wi-Fi bridge script)
+- `<board>-<rev>-bom-jlc.csv` and `<board>-<rev>-cpl-jlc.csv`: upload these to JLCPCB
+- `<board>-<rev>-bom-kicad.csv`: grouped BOM with manufacturer and description, for the internal BOM import
+- `order-options.md`: board facts read from the file, the fixed ordering policy, a list of settings to
+  confirm and a pre-order checklist (also printed)
+- `manifest.json`: board, revision, git commit, dirty flag, KiCad version, time, check results, counts and the SHA-256 of every file
+
+Positions are measured from the lower-left corner of the Edge.Cuts outline with Y up. Rotation is
+KiCad's orientation. If a footprint needs a correction in JLCPCB's preview, put it in
+`rotation_offsets` for that board in `boards.json` (footprint name to degrees) and export again.
+Always check the rotations in the assembly preview.
+
+## Updating the accepted baseline
+
+`boards.json` has an `accepted` block per board:
+
+- `drc_warnings` and `erc_warnings`: allowed count per warning type. A higher count fails.
+- `erc_errors`: the reviewed ERC errors, each as type, sheet path and item description, with a
+  `reason`. A new error that is not in the list fails. Replace `CONFIRM: reviewed?` with a real reason
+  once you have looked at it.
+- `parity_info`: schematic-parity types that are only informational (for example
+  `footprint_filters_mismatch`, because the LCSC footprints do not match the symbol filters on purpose).
+- `parity_warnings`: allowed count per other parity type.
+
+The tool prints an info line when a baseline is higher than what it found, so you can tighten it.
+Never raise a number just to get a pass: look at the new items first.
+
+`order_options` (per board, on top of `defaults`) feeds `order-options.md`. A value containing
+`CONFIRM` is listed under "Confirm before ordering".
+
+## Self test
+
+`python3 tools/jlc/selftest.py` (it starts the tool with KiCad's Python itself) proves on temporary
+copies that a missing zone fill, a changed LCSC field and a dirty git state each make the export fail.
+
+## Not covered here
+
+The 3D-printed parts (the Wi-Fi bridge case and the flash fixture stand) and their hardware are
+exported with a separate private tool.

@@ -89,8 +89,8 @@ outputs and ±12 V stay off.
 port. It is powered over USB-C (power only), flashed once over a Tag-Connect TC2030 (ESP-Prog
 pinout) and updated by the pod over Ethernet afterwards. The silkscreen says "WiFi Bridge rev3".
 Rev3 replaces the 3.3 V buck with a forced-PWM TLV62569A and adds a ferrite pi filter at the USB-C
-input, to keep the buck's switching noise off the cables. `tools/export_jlc.py` writes the gerbers,
-BOM and placement files for JLCPCB.
+input, to keep the buck's switching noise off the cables. `tools/jlc/jlc-export wifi-bridge` runs the
+safety checks and writes the gerbers, BOM and placement files for JLCPCB (see `tools/jlc/README.md`).
 
 ---
 
