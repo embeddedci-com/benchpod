@@ -33,6 +33,7 @@ All checks run before any fab file is written. One FAIL means exit code 1, no fa
 | g | Assembly side | Economic assembly with any assembled part on the bottom. For standard boards the number of bottom parts is reported. |
 | h | Silkscreen | The `silk_text` from `boards.json` is not on F.SilkS or B.SilkS. |
 | i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip. Only then the files move to the output folder. |
+| j | Schematic BOM and PCB BOM match | The BOM exported from the schematic and the JLC BOM built from the PCB list the same assembled designators with the same LCSC number, and the same quantity per LCSC number. |
 
 ## Output
 

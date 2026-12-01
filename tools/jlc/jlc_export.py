@@ -550,12 +550,14 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
         w = csv.writer(f)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         w.writerows(cpl)
+    bom_kicad = os.path.join(tmp_out, name + '-bom-kicad.csv')
     run(['kicad-cli', 'sch', 'export', 'bom', '--fields',
          'Reference,Value,Footprint,LCSC,${QUANTITY},${DNP},Manufacturer,MPN,Description',
+         '--labels', 'Reference,Value,Footprint,LCSC,Qty,DNP,Manufacturer,MPN,Description',
          '--group-by', 'LCSC,Value,Footprint,${DNP}', '--ref-range-delimiter', '',
-         '-o', os.path.join(tmp_out, name + '-bom-kicad.csv'),
-         os.path.join(proj, board['schematic'])])
-    return {'groups': groups, 'cpl': cpl, 'zip': zpath, 'bom': bom_path, 'cplfile': cpl_path}
+         '-o', bom_kicad, os.path.join(proj, board['schematic'])])
+    return {'groups': groups, 'cpl': cpl, 'zip': zpath, 'bom': bom_path, 'cplfile': cpl_path,
+            'bom_kicad': bom_kicad}
 
 
 def check_outputs(rep, tmp_out, gen, facts, asm):
@@ -606,6 +608,44 @@ def check_outputs(rep, tmp_out, gen, facts, asm):
     rep.add('i', 'Output cross-check (BOM, CPL, gerbers, drills)', not problems,
             problems or ['%d BOM designators = %d CPL rows, all inside the outline; %d files in the gerber zip'
                          % (len(bom_refs), len(cpl_rows) - 1, len(names))])
+    ok_j = check_bom_match(rep, gen, bom_rows)
+    return not problems and ok_j
+
+
+def check_bom_match(rep, gen, bom_rows):
+    """j: the BOM built from the schematic (kicad-cli) and the JLC BOM built from the PCB list the
+    same parts: every assembled designator with the same LCSC number, and the same quantity per
+    LCSC number. Catches a PCB that was not updated from the schematic in a way check e cannot see
+    once the files are written (grouping, exclude-from-BOM, parts missing on one side)."""
+    with open(gen['bom_kicad']) as f:
+        rows = list(csv.DictReader(f))
+    sch = {}
+    for row in rows:
+        if (row.get('DNP') or '').strip():
+            continue
+        lcsc = (row.get('LCSC') or '').strip()
+        for ref in [r.strip() for r in (row.get('Reference') or '').split(',') if r.strip()]:
+            sch[ref] = lcsc
+    pcb = {ref: row[3] for row in bom_rows[1:] for ref in row[1].split(',')}
+    problems = []
+    for ref in sorted(set(sch) | set(pcb), key=natural_key):
+        s, p = sch.get(ref), pcb.get(ref)
+        if p is None:
+            if s:  # in the schematic BOM with an LCSC number, but not assembled from the PCB
+                problems.append('%s (%s): in the schematic BOM, missing from the PCB BOM' % (ref, s))
+            continue
+        if s is None:
+            problems.append('%s (%s): in the PCB BOM, not in the schematic BOM' % (ref, p))
+        elif s != p:
+            problems.append('%s: LCSC differs: schematic %s, PCB %s' % (ref, s or '(none)', p))
+    qs = Counter(v for v in sch.values() if v)
+    qp = Counter(pcb.values())
+    for lcsc in sorted(set(qs) | set(qp)):
+        if qs[lcsc] != qp[lcsc]:
+            problems.append('%s: quantity per board differs: schematic %d, PCB %d' % (lcsc, qs[lcsc], qp[lcsc]))
+    rep.add('j', 'Schematic BOM and PCB BOM match', not problems,
+            problems[:30] + (['... %d more' % (len(problems) - 30)] if len(problems) > 30 else [])
+            if problems else ['%d designators, %d LCSC numbers, same quantities' % (len(pcb), len(qp))])
     return not problems
 
 
