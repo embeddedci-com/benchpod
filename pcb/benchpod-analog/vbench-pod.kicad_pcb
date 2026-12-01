@@ -77784,7 +77784,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2678648.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -77795,7 +77795,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "30 mA current limiter: keeps R81 within rating when a supply is wired straight to 4-20 mA IN"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -77814,12 +77814,58 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Diodes Incorporated"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77a44574-90dd-45e6-8104-61d97e5a6a51")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "AL5809-30QP1-7"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "937d16b5-3cdd-4873-95a5-35b41b84752b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2678648"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "15ef215a-f63f-4fc9-b416-850600b5dc6b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
 		(path "/912decfe-2152-478c-90a9-82a2e6c8d6ce/efda3c2f-1633-4b8f-9005-55ae9ce5230b")
 		(sheetname "/analog to digital v2/")
 		(sheetfile "analog-to-digital-v2.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
