@@ -7,16 +7,14 @@ the label texts below. Pads, fields, nets, 3D models, position and every other l
 Run it with KiCad's own Python, with KiCad closed:
 
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
-      tools/pcb/v4_silk.py [--root DIR] [--check] [--j11-dac]
+      tools/pcb/v4_silk.py [--root DIR] [--check]
 
   --root DIR   the folder that holds benchpod-digital, benchpod-analog and libs (default: pcb/ of
                this repository). Point it at a copy of pcb/ for a dry run.
   --check      report only, write nothing.
-  --j11-dac    J11 carries DAC signals, not supplies: print "+/-12V" instead of "12V" and add a
-               "DAC OUT" heading.
 
-Every new mark and label is checked against pads, silkscreen, component courtyards and the board
-edge. If one collides on either board, neither board is written: move the label here and run again.
+Every new mark and label is checked against pads, via holes, silkscreen, component courtyards and the
+board edge. If one collides on either board, neither board is written: move the label here and run again.
 A second run changes nothing.
 """
 import argparse
@@ -29,8 +27,9 @@ import pcbnew
 MM = pcbnew.FromMM
 SILK = pcbnew.F_SilkS
 PEN = 0.15
-# minimum distance in mm of new silkscreen to each kind of object
-CLEAR = {'pad': 0.2, 'silk': 0.15, 'courtyard': 0.0, 'edge': 0.5}
+# minimum distance in mm of new silkscreen to each kind of object. Vias are plugged, so silkscreen may
+# cross their ring, but not the hole: it dents the print and can make a '+' or a letter unreadable.
+CLEAR = {'pad': 0.2, 'silk': 0.15, 'courtyard': 0.0, 'edge': 0.5, 'via hole': 0.1}
 
 LCSC = 'libs/lcsc/footprints.pretty'
 SHARED = '../libs/lcsc-lib/easyeda2kicad.pretty'
@@ -49,28 +48,28 @@ ANCHORS = {
 LABELS = {  # (reference, text, x, y, height), centered, not rotated
     'digital': [
         ('J4', 'EXT IN 2.7-20V', 102.58, 124.80, 0.8),
-        ('J4', '+', 99.50, 126.80, 0.8),
+        ('J4', '+', 99.70, 126.20, 0.8),
         ('J5', 'DUT\n5V', 76.10, 22.30, 1.0),
         ('J5', '+', 80.27, 21.60, 0.8),
-        ('J6', 'DUT\nEXT', 59.12, 17.80, 1.0),
+        ('J6', 'DUT\nEXT', 59.35, 18.70, 0.8),
         ('J6', '+', 68.98, 21.60, 0.8),
     ],
     'analog': [
-        ('J8', '4-20mA\nIN', 66.92, 22.70, 1.0),
+        ('J8', '4-20mA\nIN', 66.80, 24.25, 1.0),
         ('J8', '+', 79.75, 24.18, 1.0),
-        ('J9', '4-20mA\nOUT', 98.45, 24.50, 0.8),
-        ('J9', '+', 96.25, 22.60, 0.8),
+        ('J9', '4-20mA\nOUT', 99.25, 23.40, 0.8),
+        ('J9', '+', 96.15, 24.20, 0.8),
         ('J9', '-', 86.05, 22.00, 1.0),
         ('J11', '3V3', 125.05, 26.20, 0.8),
         ('J11', 'GND', 120.93, 26.20, 0.8),
         ('J11', '5V', 117.12, 29.10, 0.8),
         ('J11', 'GND', 113.31, 29.10, 0.8),
-        ('J11', '12V', 109.50, 29.10, 0.8),
+        # J11 carries DAC signals, not supplies. "+/-12V" is too wide to share a row with the GNDs.
+        ('J11', '+/-12V', 109.50, 30.40, 0.8),
         ('J11', 'GND', 105.69, 29.10, 0.8),
+        ('J11', 'DAC OUT', 115.60, 32.40, 0.8),
     ],
 }
-# --j11-dac: "+/-12V" is too wide to share a row with its GND neighbors
-J11_DAC = [('J11', '+/-12V', 109.50, 30.60, 0.8), ('J11', 'DAC OUT', 115.60, 30.60, 0.8)]
 
 
 def silk_shapes(fp):
@@ -155,6 +154,10 @@ def obstacles(board):
         court = fp.GetCourtyard(pcbnew.F_CrtYd)
         if court.OutlineCount():
             out.append(('courtyard', ref, None, court))
+    for v in board.GetTracks():
+        if v.Type() == pcbnew.PCB_VIA_T:
+            out.append(('via hole', v.GetNetname(), None,
+                        pcbnew.SHAPE_CIRCLE(v.GetPosition(), v.GetDrillValue() // 2)))
     for d in board.GetDrawings():
         if d.GetLayer() == SILK:
             out.append(('silk', 'board', d, d.GetEffectiveShape(SILK)))
@@ -166,16 +169,20 @@ def obstacles(board):
 def collisions(new, obst):
     bad = []
     for name, item in new:
-        # labels use their bounding box, marks their real shape
+        # labels use their bounding box (the real strokes for via holes), marks their real shape
         box = pcbnew.SHAPE_POLY_SET()
+        strokes = pcbnew.SHAPE_POLY_SET()
         if isinstance(item, pcbnew.PCB_TEXT):
+            # TransformShapeToPolygon would give the outline box of a text, not its strokes
+            item.TransformTextToPolySet(strokes, 0, MM(0.005), pcbnew.ERROR_OUTSIDE)
             b = item.GetEffectiveShape(SILK).BBox()
             box.NewOutline()
             for x, y in ((b.GetLeft(), b.GetTop()), (b.GetRight(), b.GetTop()),
                          (b.GetRight(), b.GetBottom()), (b.GetLeft(), b.GetBottom())):
                 box.Append(x, y)
         else:
-            item.TransformShapeToPolygon(box, SILK, 0, MM(0.005), pcbnew.ERROR_OUTSIDE)
+            item.TransformShapeToPolygon(strokes, SILK, 0, MM(0.005), pcbnew.ERROR_OUTSIDE)
+            box = strokes
         for kind, ref, owner, shape in obst:
             if owner is not None and owner.m_Uuid.AsString() == item.m_Uuid.AsString():
                 continue
@@ -184,7 +191,9 @@ def collisions(new, obst):
             if (a.GetLeft() - gap > b.GetRight() or a.GetRight() + gap < b.GetLeft()
                     or a.GetTop() - gap > b.GetBottom() or a.GetBottom() + gap < b.GetTop()):
                 continue
-            if isinstance(shape, pcbnew.SHAPE_POLY_SET):
+            if kind == 'via hole':
+                hit = strokes.Collide(shape, gap)
+            elif isinstance(shape, pcbnew.SHAPE_POLY_SET):
                 both = pcbnew.SHAPE_POLY_SET(box)
                 both.BooleanIntersection(shape)
                 hit = both.OutlineCount() > 0
@@ -214,11 +223,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', default=os.path.join(here, '..', '..', 'pcb'))
     ap.add_argument('--check', action='store_true')
-    ap.add_argument('--j11-dac', action='store_true')
     args = ap.parse_args()
-
-    if args.j11_dac:
-        LABELS['analog'] = [v for v in LABELS['analog'] if v[1] != '12V'] + J11_DAC
 
     bad, todo = [], []
     for name in ('digital', 'analog'):
