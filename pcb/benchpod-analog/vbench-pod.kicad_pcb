@@ -25921,7 +25921,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "−0V232")
 			(pinfunction "VOUT_6")
-			(pintype "output")
+			(pintype "power_out")
 			(uuid "8d9e43e7-b022-4eff-80f3-0e91c1c0b33b")
 		)
 		(pad "7" smd oval
@@ -55749,7 +55749,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(Q1-B)")
 			(pinfunction "B_1")
-			(pintype "input")
+			(pintype "passive")
 			(uuid "250dbb1b-ae85-4ec0-b17e-211869f17fba")
 		)
 		(pad "2" smd rect
@@ -55758,7 +55758,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/digital to analog v2/XTR_VP")
 			(pinfunction "C_2")
-			(pintype "input")
+			(pintype "passive")
 			(uuid "667ed65f-a399-4c25-b7a9-ab78980df1df")
 		)
 		(pad "3" smd rect
@@ -55767,7 +55767,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "Net-(Q1-E)")
 			(pinfunction "E_3")
-			(pintype "input")
+			(pintype "passive")
 			(uuid "5b39f91a-7b9b-443d-9f3f-9903c6613d17")
 		)
 		(pad "4" smd rect
@@ -55776,7 +55776,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/digital to analog v2/XTR_VP")
 			(pinfunction "C_4")
-			(pintype "input")
+			(pintype "passive")
 			(uuid "ea9db484-539a-468e-a34d-c4589ed9afc7")
 		)
 		(embedded_fonts no)
