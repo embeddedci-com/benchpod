@@ -109,8 +109,7 @@
         "parity_warnings": {}
       },
       "order_options": {
-        "pcba_note": "Standard assembly only (the ESP32-WROOM-32E module is not offered in economic assembly).",
-        "Specify Stackup": "Yes: choose the 7628 stackup explicitly (decided in the 2026-12-01 review; the Ethernet pairs were laid out for it)"
+        "pcba_note": "Standard assembly only (the ESP32-WROOM-32E module is not offered in economic assembly)."
       }
     },
     "pogo-fixture": {
@@ -133,7 +132,8 @@
         "parity_warnings": {}
       },
       "order_options": {
-        "pcba_note": "JLC assembles all 9 parts, J1 (through-hole header) included. Check the through-hole fee in the quote; if it is high, drop J1 from the BOM and solder it by hand."
+        "pcba_note": "JLC assembles all 9 parts, J1 (through-hole header) included. Check the through-hole fee in the quote; if it is high, drop J1 from the BOM and solder it by hand.",
+        "Via Covering": "the form's default (on 2 layers JLC offers Tented)"
       }
     }
   }
