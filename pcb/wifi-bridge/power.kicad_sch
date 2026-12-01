@@ -2883,9 +2883,9 @@
 		)
 		(uuid "973f0382-7cad-42ce-ae44-b1e1046c805f")
 	)
-	(text "Power only: D+/D- not connected. CC1/CC2 5.1k: sink, the source supplies 5 V.\nShield to GND through 1M || 4.7 nF. D1 clamps VBUS. FB1 is 0R; a BLM18KG601SN1D ferrite fits the same pads if EMC needs it."
+	(text "Power only: D+/D- not connected. CC1/CC2 5.1k: sink, the source supplies 5 V.\nShield to GND through R3 (0R). C1 (4.7 nF) stays fitted: for an RC test, change R3 to 1M by hand.\nD1 clamps VBUS. FB1 is 0R; a BLM18KG601SN1D ferrite fits the same pads if EMC needs it."
 		(exclude_from_sim no)
-		(at 17.54 131.92 0)
+		(at 17.54 125.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2905,6 +2905,17 @@
 			(justify left bottom)
 		)
 		(uuid "faadf609-be76-5e2f-b35b-fe36a36842f3")
+	)
+	(text "Hot-plug damper: keeps the buck input under 6.0 V\n(TLV62569A absolute maximum). Place next to C2."
+		(exclude_from_sim no)
+		(at 152.4 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2baae420-d4bc-405a-ab2d-450382c2925a")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4008,7 +4019,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "0R"
 			(at 43.18 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4051,7 +4062,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26083"
+		(property "LCSC" "C17168"
 			(at 40.64 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -7381,6 +7392,434 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 142.24 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f70f738-9f37-4cb2-8457-bff42130a162")
+		(property "Reference" "R45"
+			(at 139.7 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1"
+			(at 139.7 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 140.462 67.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SW-node RC snubber, DNP (escape hatch if the 31-44 MHz ringing stays): footprint right at U1 SW / L1, short GND."
+			(at 142.24 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22936"
+			(at 142.24 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "84f9b470-dd04-40ed-a5a7-b2e03d22d375")
+		)
+		(pin "2"
+			(uuid "72d0cfac-9fa6-49da-952c-78e238905883")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
+					(reference "R45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f31c0e6b-242c-4a75-a0b5-0885f4c42520")
+		(property "Reference" "R46"
+			(at 147.32 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1"
+			(at 147.32 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 148.082 67.31 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SW-node RC snubber, DNP (escape hatch if the 31-44 MHz ringing stays): footprint right at U1 SW / L1, short GND."
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22936"
+			(at 149.86 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "daa26f77-0321-4024-9100-46cd4584a3ed")
+		)
+		(pin "2"
+			(uuid "2c1985e0-cde3-4de0-a01c-6bee7d2fcb63")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
+					(reference "R46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 142.24 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a151c67f-e689-448b-bb8b-dde22592ef71")
+		(property "Reference" "C31"
+			(at 144.78 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22u"
+			(at 144.78 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 142.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 142.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "26552760-fb55-40c4-92a8-d6e88d2aff01")
+		)
+		(pin "1"
+			(uuid "7ef8991d-efa8-412c-bcbb-c4aa63cefc63")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 142.24 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eb19459b-3624-4ca4-942c-5272809dec9b")
+		(property "Reference" "#PWR0074"
+			(at 142.24 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 142.24 59.944 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6beec3c5-e5cf-45de-ac23-ea0262252908")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
+					(reference "#PWR0074")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c30cb1b5-790c-4748-a676-1562c19316b9")
+		(property "Reference" "#PWR0075"
+			(at 142.24 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 142.24 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a09e6a4b-fdbb-4703-8c1b-df97cd748b4f")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
+					(reference "#PWR0075")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(label "CC1"
 		(at 78.74 68.58 0)
 		(effects
@@ -7831,6 +8270,26 @@
 		)
 		(uuid "62e12836-5529-4e6e-ba92-1ae86deb16bb")
 	)
+	(wire
+		(pts
+			(xy 142.24 63.5) (xy 149.86 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c72bde6c-88a5-493e-9cb4-4f09567aa436")
+	)
+	(wire
+		(pts
+			(xy 142.24 71.12) (xy 149.86 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2472798-029d-4a62-a76c-352a5a8ca2dd")
+	)
 	(junction
 		(at 40.64 104.14)
 		(diameter 0)
@@ -7926,5 +8385,17 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "18e937d0-2b0c-409c-ab96-eda23cbbbe59")
+	)
+	(junction
+		(at 142.24 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "89ef8e36-00ee-4479-8ec4-3cafb7307e7a")
+	)
+	(junction
+		(at 142.24 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7abb45e4-40a7-43cb-812d-00b00402c111")
 	)
 )
