@@ -430,6 +430,10 @@ def board_facts(brd, pcb_path, proj, asm):
          'thickness': brd.GetDesignSettings().GetBoardThickness() / NM}
     # One coordinate frame for gerbers, drill files and the CPL: the board's drill/place file
     # origin (0,0 = absolute page coordinates when it is not set), Y up.
+    # JLC detects the size from the outline's centerline, so take the line width off the bounding box
+    ew = set(d.GetWidth() for d in brd.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts)
+    lw = (max(ew) if ew else 0) / NM
+    f['jlc_width'], f['jlc_height'] = f['width'] - lw, f['height'] - lw
     aux = brd.GetDesignSettings().GetAuxOrigin()
     f['origin'] = (aux.x, aux.y)
     f['zone_area'] = {}                      # filled zone area per copper layer, from the saved file
@@ -718,8 +722,8 @@ def order_sheet(board, cfg, facts, asm, gen, label):
         lines.append('- Castellated pads: %d (tell JLC: castellated holes)' % facts['castellated'])
     if facts['slots']:
         lines.append('- Slotted holes: %d' % facts['slots'])
-    lines += ['- Board size to type into JLC: %.1f x %.1f mm' % (facts['width'], facts['height']), '',
-              '## JLC PCB form (configured in boards.json, from our last order)', '']
+    lines += ['- Board size JLC detects (outline centerline): %.1f x %.1f mm' % (facts['jlc_width'], facts['jlc_height']), '',
+              '## JLC PCB form (configured in boards.json, from the JLC order page, see _source there)', '']
     form = [(k, v) for k, v in oo.items() if not k.startswith('_') and k[:1].isupper()]
     lines += ['| Field | Value |', '|---|---|'] + ['| %s | %s |' % (k, v) for k, v in form]
     lines += ['| Layers | %d (from the board) |' % facts['copper_layers'],

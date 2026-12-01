@@ -2,27 +2,37 @@
   "_comment": "Board list for jlc-export. 'accepted' is the reviewed baseline: a check fails when something exceeds it. See README.md before editing.",
   "defaults": {
     "order_options": {
-      "_source": "JLC order page of the analog board's last order (gerbers_Y27, 5 pcs), 2026-11-30",
+      "_source": "JLC order page of the analog v4 quote (5 pcs), screenshots of 2026-12-01: every field from Base Material to Humidity Indicator Card. Silkscreen Technology, Appearance Quality, Inspection Report and Shortage Preference are from the last order (gerbers_Y27, 2026-11-30); the Advanced Options section was not on the screenshots.",
       "Base Material": "FR-4",
-      "Material Type": "TG135",
       "Product Type": "Industrial/Consumer electronics",
+      "Different Design": "1",
       "Delivery Format": "Single PCB",
       "PCB Thickness": "1.6mm",
-      "Specify Stackup": "No requirement",
       "PCB Color": "Green",
       "Silkscreen": "White",
-      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
+      "Material Type": "FR4 TG135",
       "Surface Finish": "LeadFree HASL (RoHS; never HASL with lead)",
-      "Via Covering": "Tented",
       "Outer Copper Weight": "1 oz",
       "Inner Copper Weight": "0.5 oz",
-      "Gold Fingers": "No",
-      "Edge Plating": "No",
+      "Specify Layer Sequence": "No",
+      "Specify Stackup": "No",
+      "Via Covering": "Plugged (the form's default; Tented is greyed out)",
+      "Via Plating Method": "Not Specified",
+      "Min via hole size/diameter": "0.3mm/(0.4/0.45mm)",
+      "Board Outline Tolerance": "+-0.2mm (Regular)",
+      "Confirm Production file": "No",
       "Mark on PCB": "Remove Mark",
       "Electrical Test": "Flying Probe Fully Test",
+      "Gold Fingers": "No",
+      "Castellated Holes": "No",
+      "Press-Fit Hole": "No",
+      "Edge Plating": "No",
+      "Blind Slots": "No",
+      "UL Marking": "No",
+      "Backdrill": "No",
+      "Humidity Indicator Card": "No",
+      "Silkscreen Technology": "Ink-jet Printing Silkscreen",
       "Appearance Quality": "IPC Class 2 Standard",
-      "Confirm Production file": "No",
-      "Board Outline Tolerance": "+-0.2mm (Regular)",
       "Inspection Report": "ROHS Test Report",
       "Shortage Preference": "Require Full Quantity",
       "Assembly Side": "Top"
@@ -99,7 +109,8 @@
         "parity_warnings": {}
       },
       "order_options": {
-        "pcba_note": "Standard assembly only (the ESP32-WROOM-32E module is not offered in economic assembly)."
+        "pcba_note": "Standard assembly only (the ESP32-WROOM-32E module is not offered in economic assembly).",
+        "Specify Stackup": "Yes: choose the 7628 stackup explicitly (decided in the 2026-12-01 review; the Ethernet pairs were laid out for it)"
       }
     },
     "pogo-fixture": {
