@@ -196,6 +196,34 @@
 		(layer F.CrtYd)
 		(width 0.05)
 	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "F.Cu")
+		(uuid "c2ff3722-eea2-40c9-88ac-b71f9a0effce")
+		(name "SKRTLAE010 no copper (Alps)")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -1 0.22) (xy 1 0.22) (xy 1 1.42) (xy -1 1.42)
+			)
+		)
+	)
 	(model "${KIPRJMOD}/../libs/lcsc-lib/easyeda2kicad.3dshapes/KEY-SMD_L4.6-W3.4-H3.4.wrl"
 		(offset
 			(xyz 0.000 0.000 0.000)

@@ -1372,10 +1372,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Switch:SW_Push"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "lcsc_imported:SKRTLAE010"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1386,7 +1383,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "SW"
-				(at 1.27 2.54 0)
+				(at 4.318 2.032 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1396,8 +1393,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "SW_Push"
-				(at 0 -1.524 0)
+			(property "Value" "SKRTLAE010"
+				(at 0 4.572 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1428,7 +1425,7 @@
 					)
 				)
 			)
-			(property "Description" "Push button switch, generic, two pins"
+			(property "Description" "Alps SKRTLAE010 side-push tactile switch. Pin 1 = terminals 1 and 3, MP = metal frame (isolated from the terminals)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1439,7 +1436,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(property "ki_keywords" "switch normally-open pushbutton momentary"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1450,7 +1447,7 @@
 					)
 				)
 			)
-			(symbol "SW_Push_0_1"
+			(symbol "SKRTLAE010_0_1"
 				(circle
 					(center -2.032 0)
 					(radius 0.508)
@@ -1468,6 +1465,30 @@
 					)
 					(stroke
 						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 2.54) (xy 3.048 2.54) (xy 3.048 -1.143) (xy -3.048 -1.143) (xy -3.048 2.54) (xy -0.508 2.54)
+					)
+					(stroke
+						(width -0.0254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 2.54) (xy 3.048 2.54) (xy 3.048 -1.143) (xy -3.048 -1.143) (xy -3.048 2.54) (xy -0.508 2.54)
+					)
+					(stroke
+						(width 0.254)
 						(type default)
 					)
 					(fill
@@ -1526,6 +1547,37 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "SKRTLAE010_1_1"
+				(rectangle
+					(start -3.048 2.54)
+					(end 3.048 -1.27)
+					(stroke
+						(width -0.0254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "FRAME"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1894,6 +1946,17 @@
 		)
 		(uuid "ff5512ff-9f11-5978-8724-7cd42a776ea0")
 	)
+	(text "Button ESD: switch frames (MP) to GND. 100 nF at each switch (C30, C27) takes the hit first,\nthen 1.5k in series (R44, R43). Low level = 3.3 V x 1.5k / 11.5k = 0.43 V."
+		(exclude_from_sim no)
+		(at 182.88 181.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "428ec845-62e9-45cf-847e-d4dc1daac5b2")
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 63.5 80.01 180)
@@ -2077,7 +2140,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_Push")
+		(lib_id "lcsc_imported:SKRTLAE010")
 		(at 147.32 162.56 0)
 		(unit 1)
 		(body_style 1)
@@ -2088,7 +2151,7 @@
 		(dnp no)
 		(uuid "21fceef2-6076-5107-b785-ac43372d8885")
 		(property "Reference" "SW4"
-			(at 147.32 157.48 0)
+			(at 147.32 155.956 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2098,7 +2161,7 @@
 			)
 		)
 		(property "Value" "BUTTON"
-			(at 147.32 166.37 0)
+			(at 147.32 158.242 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2152,6 +2215,9 @@
 		)
 		(pin "1"
 			(uuid "cd9a9bbc-2758-42ae-8c1d-a9f00929047f")
+		)
+		(pin "MP"
+			(uuid "51114689-6daf-47fb-bcfe-d8dc9f976ebe")
 		)
 		(pin "2"
 			(uuid "e9a837b3-11c0-4041-b062-4ca3ae06889e")
@@ -2255,8 +2321,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 195.58 162.56 0)
+		(lib_id "lcsc_imported:SKRTLAE010")
+		(at 213.36 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2266,7 +2332,7 @@
 		(dnp no)
 		(uuid "43de622c-379a-543f-8755-67c960d85248")
 		(property "Reference" "SW3"
-			(at 195.58 157.48 0)
+			(at 213.36 155.956 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2276,7 +2342,7 @@
 			)
 		)
 		(property "Value" "BUTTON"
-			(at 195.58 166.37 0)
+			(at 213.36 158.242 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2286,7 +2352,7 @@
 			)
 		)
 		(property "Footprint" "wifi-bridge:KEY_SKRTLAE010_kicad-pins"
-			(at 195.58 162.56 0)
+			(at 213.36 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2297,7 +2363,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 162.56 0)
+			(at 213.36 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2308,7 +2374,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 195.58 162.56 0)
+			(at 213.36 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2318,7 +2384,7 @@
 			)
 		)
 		(property "LCSC" "C110293"
-			(at 195.58 162.56 0)
+			(at 213.36 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2330,6 +2396,9 @@
 		)
 		(pin "1"
 			(uuid "9e21c6d0-811e-4f32-9727-65ce3dada37e")
+		)
+		(pin "MP"
+			(uuid "b77ccf2f-6a81-4ee8-a84f-60fdf1f7e6b5")
 		)
 		(pin "2"
 			(uuid "6e40be4f-c51e-4c67-b38f-43492cb65681")
@@ -5158,7 +5227,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 203.2 162.56 0)
+		(at 220.98 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5168,7 +5237,7 @@
 		(dnp no)
 		(uuid "9a9ead91-ed8f-4a7e-adf2-22ee8ccb21db")
 		(property "Reference" "#PWR0043"
-			(at 203.2 162.56 0)
+			(at 220.98 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5179,7 +5248,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 203.2 166.37 0)
+			(at 220.98 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5189,7 +5258,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 203.2 162.56 0)
+			(at 220.98 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5200,7 +5269,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 162.56 0)
+			(at 220.98 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5211,7 +5280,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 162.56 0)
+			(at 220.98 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5546,6 +5615,503 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 129.54 162.56 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "848a1aa6-c62d-40b3-ade9-52d4a3ee6b12")
+		(property "Reference" "R43"
+			(at 129.54 165.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.5k"
+			(at 129.54 167.64 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 129.54 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 129.54 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25867"
+			(at 129.54 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "792bcdaf-8aca-484b-92e3-3db4e41d0c9b")
+		)
+		(pin "2"
+			(uuid "e21969f0-62e4-4a4b-874f-693333ed5a0e")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4"
+					(reference "R43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 190.5 162.56 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d0d7b391-2c11-4065-9c27-7b397c663bf8")
+		(property "Reference" "R44"
+			(at 190.5 157.48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1.5k"
+			(at 190.5 160.02 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 190.5 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 190.5 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25867"
+			(at 190.5 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a7933cb2-8b21-4871-9083-f2517ca9a163")
+		)
+		(pin "2"
+			(uuid "2b03f3b7-86f2-4f47-8df0-e143deb91b52")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4"
+					(reference "R44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 200.66 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1df6ad0-1466-42df-89ef-c7f80ed7b510")
+		(property "Reference" "C30"
+			(at 203.2 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 203.2 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 200.66 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 200.66 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d9d4f3dc-8010-4dc8-bb5b-994d1ae4bf7a")
+		)
+		(pin "2"
+			(uuid "b0012540-191f-4a6c-8ded-b73b629c74ab")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4"
+					(reference "C30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 200.66 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "828b4646-d507-4c4b-a333-54e2d8c460b0")
+		(property "Reference" "#PWR0071"
+			(at 200.66 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 200.66 173.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5231c68b-543c-476f-89a5-36d13c9fe918")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4"
+					(reference "#PWR0071")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f1f1f8c-dbb5-429d-965c-be931ee9306e")
+		(property "Reference" "#PWR0072"
+			(at 147.32 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 147.32 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8a73edca-3bd8-4a89-bc46-d1c35df219d5")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4"
+					(reference "#PWR0072")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 213.36 166.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "95df3919-506c-4a29-bc75-e6e7ada9350b")
+		(property "Reference" "#PWR0073"
+			(at 213.36 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc8b9136-16d0-439f-bdde-64510a03e1e8")
+		)
+		(instances
+			(project "wifi-bridge"
+				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/7bcc387b-d5e4-55c4-bd05-46a9c3ef46f4"
+					(reference "#PWR0073")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(label "OSC_OUT"
 		(at 226.06 60.96 0)
 		(effects
@@ -5575,6 +6141,26 @@
 			(justify left bottom)
 		)
 		(uuid "00813e6e-f0ed-4ea4-ab65-71bae964676e")
+	)
+	(label "PAIR_SW"
+		(at 134.62 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5cfda169-b98d-4e78-8182-1dca3cc11d3c")
+	)
+	(label "FACTORY_SW"
+		(at 195.58 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de72b576-d0f1-4619-9d0c-5c6b53aa965d")
 	)
 	(wire
 		(pts
@@ -5898,16 +6484,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 162.56) (xy 134.62 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e1aec99-2358-4cac-a441-c84bb55988e5")
-	)
-	(wire
-		(pts
 			(xy 134.62 162.56) (xy 142.24 162.56)
 		)
 		(stroke
@@ -5965,26 +6541,6 @@
 			(type default)
 		)
 		(uuid "855c7832-969e-49ea-b2d2-c2b2090b39f6")
-	)
-	(wire
-		(pts
-			(xy 182.88 162.56) (xy 190.5 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "70dca5a3-d573-45f0-9e07-56dbfd7ca53c")
-	)
-	(wire
-		(pts
-			(xy 200.66 162.56) (xy 203.2 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0702707c-61dc-4720-8f83-720749e60bd4")
 	)
 	(wire
 		(pts
@@ -6086,6 +6642,66 @@
 		)
 		(uuid "493d30c9-4099-4778-8940-6eed88525bd1")
 	)
+	(wire
+		(pts
+			(xy 124.46 162.56) (xy 125.73 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51d8f076-5e89-44ce-ae84-7d11bdcc870c")
+	)
+	(wire
+		(pts
+			(xy 133.35 162.56) (xy 134.62 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aff5193f-241d-4a14-86b2-059b04bc47b1")
+	)
+	(wire
+		(pts
+			(xy 182.88 162.56) (xy 186.69 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "835e8557-d714-4d59-a383-fac4d4cf2f66")
+	)
+	(wire
+		(pts
+			(xy 194.31 162.56) (xy 200.66 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4992d0e0-75d6-46ba-ba4c-c46ebe4352a6")
+	)
+	(wire
+		(pts
+			(xy 200.66 162.56) (xy 208.28 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb498b17-f9e2-4adc-a286-f1fbf0adcb7a")
+	)
+	(wire
+		(pts
+			(xy 218.44 162.56) (xy 220.98 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "519cc880-6297-4672-b191-f0b11a22c556")
+	)
 	(junction
 		(at 53.34 83.82)
 		(diameter 0)
@@ -6169,5 +6785,11 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9f0ae606-5812-4142-ac62-072027596026")
+	)
+	(junction
+		(at 200.66 162.56)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "75ccb3af-02d3-4c62-8d44-b99604f04a00")
 	)
 )
