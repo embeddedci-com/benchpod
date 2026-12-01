@@ -648,18 +648,24 @@ def order_sheet(board, cfg, facts, asm, gen, label):
         lines.append('- Castellated pads: %d (tell JLC: castellated holes)' % facts['castellated'])
     if facts['slots']:
         lines.append('- Slotted holes: %d' % facts['slots'])
-    lines += ['- Material: %s' % oo['material'],
-              '- Surface finish: %s' % oo['surface_finish'],
-              '- Finish policy: %s' % oo['surface_finish_policy'],
-              '- RoHS test report: %s' % oo['rohs_report'],
-              '- Solder mask color: %s' % oo['solder_mask_color'],
-              '- Silkscreen color: %s' % oo['silkscreen_color'],
-              '- Via covering: %s' % oo['via_covering'],
-              '- Remove order number: %s' % oo['remove_order_number'],
-              '- Quantity: %s' % oo['quantity'], '',
+    lines += ['- Board size to type into JLC: %.1f x %.1f mm' % (facts['width'], facts['height']), '',
+              '## JLC PCB form (configured in boards.json, from our last order)', '']
+    form = [(k, v) for k, v in oo.items() if not k.startswith('_') and k[:1].isupper()]
+    lines += ['| Field | Value |', '|---|---|'] + ['| %s | %s |' % (k, v) for k, v in form]
+    lines += ['| Layers | %d (from the board) |' % facts['copper_layers'],
+              '| PCB Qty | (fill in) |', '']
+    # Configured copper weights and thickness must agree with the board's stackup.
+    for field, vals in (('Outer Copper Weight', outer), ('Inner Copper Weight', inner)):
+        if vals and field in oo and oz(vals).split(' (')[0] != oo[field]:
+            confirm.append('%s: form says %s, board stackup says %s' % (field, oo[field], oz(vals)))
+    if 'PCB Thickness' in oo:
+        want = float(oo['PCB Thickness'].replace('mm', ''))
+        if abs(want - facts['thickness']) > 0.05:
+            confirm.append('PCB Thickness: form says %s, board stackup says %g mm' % (oo['PCB Thickness'], facts['thickness']))
+    lines += [
               '## Assembly', '',
               '- PCBA type: %s%s' % (board['pcba_type'], '. ' + oo['pcba_note'] if oo.get('pcba_note') else ''),
-              '- Assembly side: %s%s' % (oo['assembly_side'],
+              '- Assembly side: %s%s' % (oo.get('Assembly Side', 'Top'),
                                          ' (WARNING: %d assembled parts are on the bottom)' % nbottom if nbottom else ''),
               '- Assembled parts: %d (%d SMT, %d through-hole)' % (len(asm), nsmt, facts['tht']),
               '- Unique parts (BOM lines): %d' % len(gen['groups']),
@@ -678,7 +684,7 @@ def order_sheet(board, cfg, facts, asm, gen, label):
               '2. Upload the BOM and CPL files (the -jlc.csv ones).',
               '3. Check every part\'s match and rotation in JLC\'s assembly preview.',
               '4. Check the PCBA quantity.',
-              '5. Add the RoHS test report to the PCB order.', '']
+              '5. Check the PCB form against the table above (finish, report, remove mark).', '']
     return '\n'.join(lines), confirm
 
 
