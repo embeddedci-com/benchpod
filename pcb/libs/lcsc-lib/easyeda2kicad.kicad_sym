@@ -4811,7 +4811,7 @@
         (name "VSS" (effects (font (size 1.27 1.27))))
         (number "5" (effects (font (size 1.27 1.27))))
       )
-      (pin output line
+      (pin power_out line
         (at 15.24 6.35 180)
         (length 5.08)
         (name "VOUT" (effects (font (size 1.27 1.27))))
@@ -11608,25 +11608,25 @@
         (stroke (width 0) (type default))
         (fill (type background))
       )
-      (pin input line
+      (pin passive line
         (at 1.27 -5.08 90)
         (length 2.54)
         (name "E" (effects (font (size 1.27 1.27))))
         (number "3" (effects (font (size 1.27 1.27))))
       )
-      (pin input line
+      (pin passive line
         (at 1.27 5.08 270)
         (length 2.54)
         (name "C" (effects (font (size 1.27 1.27))))
         (number "2" (effects (font (size 1.27 1.27))))
       )
-      (pin input line
+      (pin passive line
         (at -3.81 -0.00 0)
         (length 2.54)
         (name "B" (effects (font (size 1.27 1.27))))
         (number "1" (effects (font (size 1.27 1.27))))
       )
-      (pin input line
+      (pin passive line
         (at 3.81 5.08 270)
         (length 2.54)
         (name "C" (effects (font (size 1.27 1.27))))

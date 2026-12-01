@@ -44,26 +44,7 @@
         "erc_warnings": {
           "pin_to_pin": 263
         },
-        "erc_errors": [
-          {
-            "type": "power_pin_not_driven",
-            "sheet": "/analog to digital v2/",
-            "item": "Symbol #PWR0115 Pin 1 [Power input, Line]",
-            "reason": "CONFIRM: reviewed?"
-          },
-          {
-            "type": "pin_not_driven",
-            "sheet": "/digital to analog v2/",
-            "item": "Symbol Q1 Pin 1 [B, Input, Line]",
-            "reason": "CONFIRM: reviewed?"
-          },
-          {
-            "type": "pin_not_driven",
-            "sheet": "/digital to analog v2/",
-            "item": "Symbol Q1 Pin 3 [E, Input, Line]",
-            "reason": "CONFIRM: reviewed?"
-          }
-        ],
+        "erc_errors": [],
         "parity_info": [
           "footprint_filters_mismatch"
         ],
@@ -89,14 +70,7 @@
           "pin_to_pin": 396,
           "multiple_net_names": 18
         },
-        "erc_errors": [
-          {
-            "type": "pin_not_driven",
-            "sheet": "/Module link, bridge power/",
-            "item": "Symbol USB2 Pin 2 [D-, Input, Line]",
-            "reason": "CONFIRM: reviewed?"
-          }
-        ],
+        "erc_errors": [],
         "parity_info": [
           "footprint_filters_mismatch"
         ],
