@@ -32,7 +32,7 @@ All checks run before any fab file is written. One FAIL means exit code 1, no fa
 | f | BOM completeness | An assembled footprint (not DNP, not excluded from BOM, has pads, not excluded from position files) has no LCSC number matching `C<digits>`. Parts that are not assembled, such as mounting holes and test pads, must be marked exclude-from-BOM in KiCad. |
 | g | Assembly side | Economic assembly with any assembled part on the bottom. For standard boards the number of bottom parts is reported. |
 | h | Silkscreen | The `silk_text` from `boards.json` is not on F.SilkS or B.SilkS. |
-| i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip. Only then the files move to the output folder. |
+| i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip; on every copper layer the filled copper area in the gerber is at least the filled zone area in the board file (2% tolerance), so a pour that did not reach the gerbers fails. Only then the files move to the output folder. |
 | j | Schematic BOM and PCB BOM match | The BOM exported from the schematic and the JLC BOM built from the PCB list the same assembled designators with the same LCSC number, and the same quantity per LCSC number. |
 
 ## Output

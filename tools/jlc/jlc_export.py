@@ -26,6 +26,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, OrderedDict
 
+import gerber_pour
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, 'boards.json')
 
@@ -426,6 +428,9 @@ def board_facts(brd, pcb_path, proj, asm):
          'width': bb.GetWidth() / NM, 'height': bb.GetHeight() / NM,
          'copper_layers': brd.GetCopperLayerCount(),
          'thickness': brd.GetDesignSettings().GetBoardThickness() / NM}
+    f['zone_area'] = {}                      # filled zone area per copper layer, from the saved file
+    for (_, layer), (_, _, area) in zone_snapshot(brd).items():
+        f['zone_area'][layer] = f['zone_area'].get(layer, 0.0) + area
     # stackup: copper thicknesses from the saved file (not exposed in the Python API)
     text = open(pcb_path).read()
     m = re.search(r'\(stackup', text)
@@ -595,6 +600,15 @@ def check_outputs(rep, tmp_out, gen, facts, asm):
             problems.append('gerber zip is missing a layer file (%s)' % pat.strip('-.'))
         elif sizes[hits[0]] == 0:
             problems.append('gerber file %s is empty' % hits[0])
+    gtext = {}
+    with zipfile.ZipFile(gen['zip']) as z:
+        for layer in copper_layer_names(facts['copper_layers']):
+            hits = [n for n in names if ('-%s.' % layer.replace('.', '_')) in n]
+            if hits:
+                gtext[layer] = z.read(hits[0]).decode('latin1')
+    copper_zones = {l: a for l, a in facts['zone_area'].items() if l.endswith('.Cu')}
+    pour_bad, pour_info = gerber_pour.pour_problems(copper_zones, gtext)
+    problems += pour_bad
     pth = [n for n in names if n.endswith('-PTH.drl')]
     npth = [n for n in names if n.endswith('-NPTH.drl')]
     if not pth and facts['pth_holes']:
@@ -607,7 +621,8 @@ def check_outputs(rep, tmp_out, gen, facts, asm):
         problems.append('PTH drill file has no tools but the board has plated holes')
     rep.add('i', 'Output cross-check (BOM, CPL, gerbers, drills)', not problems,
             problems or ['%d BOM designators = %d CPL rows, all inside the outline; %d files in the gerber zip'
-                         % (len(bom_refs), len(cpl_rows) - 1, len(names))])
+                         % (len(bom_refs), len(cpl_rows) - 1, len(names)),
+                         'copper pours are in the gerbers: ' + (', '.join(pour_info) or 'no zones')])
     ok_j = check_bom_match(rep, gen, bom_rows)
     return not problems and ok_j
 

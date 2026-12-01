@@ -5,7 +5,8 @@ Wi-Fi bridge board in a throw-away git repo; the real board files are never touc
   python3 tools/jlc/selftest.py
 
 Expected: a clean copy passes; a copy with one zone fill removed fails check b; a copy with a
-changed LCSC field fails check e (and f is unaffected); a copy with an uncommitted file fails check a.
+changed LCSC field fails check e (and f is unaffected); a copy with an uncommitted file fails check a;
+exported gerbers with the copper pours stripped from one layer fail the pour check (part of check i).
 """
 import os
 import re
@@ -13,12 +14,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 BOARD = 'wifi-bridge'
 BDIR = 'pcb/wifi-bridge'
 PCB = BDIR + '/wifi-bridge.kicad_pcb'
+
+sys.path.insert(0, HERE)
+import gerber_pour  # noqa: E402
 
 
 def git(tmp, *args):
@@ -122,6 +127,52 @@ def dirty(tmp):
         f.write('uncommitted\n')
 
 
+def pour_scenario():
+    """Exports a clean copy, then checks that the pour check accepts the real gerbers and rejects
+    them once the filled areas of one layer are removed or cut down."""
+    name = '(iv) gerbers without their copper pour fail the pour check'
+    tmp = tempfile.mkdtemp(prefix='jlc-selftest-')
+    try:
+        make_repo(tmp)
+        code, out = run_export(tmp)
+        problems = []
+        zips = [os.path.join(d, f) for d, _, fs in os.walk(os.path.join(tmp, 'fab')) for f in fs
+                if f.endswith('-gerbers.zip')]
+        if code != 0 or not zips:
+            problems.append('clean export failed (exit %d)' % code)
+        else:
+            if 'copper pours are in the gerbers: B.Cu' not in out:
+                problems.append('the export did not report the pour check')
+            text = {}
+            with zipfile.ZipFile(zips[0]) as z:
+                for n in z.namelist():
+                    for layer in ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'):
+                        if ('-%s.' % layer.replace('.', '_')) in n:
+                            text[layer] = z.read(n).decode('latin1')
+            area = {l: gerber_pour.region_area_mm2(t)[0] for l, t in text.items()}
+            if len(area) != 4 or min(area.values()) < 100:
+                problems.append('unexpected pour areas in the real gerbers: %s' % area)
+            if gerber_pour.pour_problems(area, text)[0]:
+                problems.append('real gerbers rejected: %s' % gerber_pour.pour_problems(area, text)[0])
+            stripped = dict(text, **{'In1.Cu': re.sub(r'G36\*.*?G37\*', '', text.get('In1.Cu', ''), flags=re.S)})
+            if not any('In1.Cu' in p for p in gerber_pour.pour_problems(area, stripped)[0]):
+                problems.append('a layer with no filled areas was accepted')
+            regions = re.findall(r'G36\*.*?G37\*', text.get('F.Cu', ''), flags=re.S)
+            biggest = max(regions, key=len) if regions else ''
+            cut = dict(text, **{'F.Cu': text.get('F.Cu', '').replace(biggest, '', 1)})
+            if not any('F.Cu' in p for p in gerber_pour.pour_problems(area, cut)[0]):
+                problems.append('a layer that lost its largest filled area was accepted')
+            missing = {l: t for l, t in text.items() if l != 'B.Cu'}
+            if not any('B.Cu' in p for p in gerber_pour.pour_problems(area, missing)[0]):
+                problems.append('a missing copper gerber was accepted')
+        print('%-4s %s' % ('ok' if not problems else 'FAIL', name))
+        for p in problems:
+            print('       ' + p)
+        return not problems
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     ok = [
         scenario('clean copy passes every check', lambda t: None, False,
@@ -131,6 +182,7 @@ def main():
         scenario('(ii) changed LCSC field fails check e', lambda t: change_lcsc(os.path.join(t, PCB)),
                  True, {'a': 'PASS', 'e': 'FAIL'}),
         scenario('(iii) dirty git state fails check a', dirty, False, {'a': 'FAIL'}),
+        pour_scenario(),
     ]
     print('selftest %s' % ('PASSED' if all(ok) else 'FAILED'))
     return 0 if all(ok) else 1
