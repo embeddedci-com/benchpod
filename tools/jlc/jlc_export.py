@@ -624,7 +624,7 @@ def order_sheet(board, cfg, facts, asm, gen, label):
         t = min(vals)
         names = {0.035: '1 oz', 0.0175: '0.5 oz', 0.07: '2 oz'}
         for k, v in names.items():
-            if abs(t - k) < 0.002:
+            if abs(t - k) < (0.003 if k < 0.02 else 0.002):
                 return '%s (%g mm)' % (v, t)
         return '%g mm (CONFIRM)' % t
 
