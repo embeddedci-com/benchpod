@@ -121,7 +121,12 @@
       "silk_text": "rev 3",
       "pcba_type": "standard",
       "optional": true,
-      "rotation_offsets": {},
+      "rotation_offsets": {
+        "PinHeader_1x08_P2.54mm_Horizontal": 90
+      },
+      "position_from_pads": [
+        "PinHeader_1x08_P2.54mm_Horizontal"
+      ],
       "accepted": {
         "drc_warnings": {
           "silk_edge_clearance": 16

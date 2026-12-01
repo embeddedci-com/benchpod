@@ -328,6 +328,8 @@ def pcb_parts(brd):
             'pads': len(list(fp.Pads())),
             'fpname': str(fp.GetFPID().GetLibItemName()),
             'x': fp.GetPosition().x, 'y': fp.GetPosition().y,
+            'pad_x': (sum(pd.GetPosition().x for pd in fp.Pads()) / max(1, len(list(fp.Pads())))),
+            'pad_y': (sum(pd.GetPosition().y for pd in fp.Pads()) / max(1, len(list(fp.Pads())))),
             'rot': fp.GetOrientationDegrees(),
         }
     return parts
@@ -544,13 +546,15 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
 
     x0, y1 = facts['origin']                 # same frame as the gerbers (--use-drill-file-origin)
     offsets = board.get('rotation_offsets', {})
+    from_pads = set(board.get('position_from_pads', []))   # footprints whose origin is pin 1, not the middle
     groups = OrderedDict()
     cpl = []
     for ref in sorted(asm, key=natural_key):
         p = asm[ref]
         groups.setdefault((p['value'], p['fpname'], p['lcsc']), []).append(ref)
         rot = (p['rot'] + offsets.get(p['fpname'], 0)) % 360
-        cpl.append([ref, '%.4fmm' % ((p['x'] - x0) / NM), '%.4fmm' % ((y1 - p['y']) / NM),
+        px, py = (p['pad_x'], p['pad_y']) if p['fpname'] in from_pads else (p['x'], p['y'])
+        cpl.append([ref, '%.4fmm' % ((px - x0) / NM), '%.4fmm' % ((y1 - py) / NM),
                     'B' if p['bottom'] else 'T', '%g' % rot])
     bom_path = os.path.join(tmp_out, name + '-bom-jlc.csv')
     with open(bom_path, 'w', newline='') as f:

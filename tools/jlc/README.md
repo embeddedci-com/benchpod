@@ -46,9 +46,11 @@ All checks run before any fab file is written. One FAIL means exit code 1, no fa
   confirm and a pre-order checklist (also printed)
 - `manifest.json`: board, revision, git commit, dirty flag, KiCad version, time, check results, counts and the SHA-256 of every file
 
-Positions are measured from the lower-left corner of the Edge.Cuts outline with Y up. Rotation is
-KiCad's orientation. If a footprint needs a correction in JLCPCB's preview, put it in
-`rotation_offsets` for that board in `boards.json` (footprint name to degrees) and export again.
+Positions are measured from the board's drill/place file origin with Y up, the same frame as the
+gerbers and drill files. Rotation is KiCad's orientation. If a footprint needs a correction in
+JLCPCB's preview, put it in `rotation_offsets` for that board in `boards.json` (footprint name to
+degrees) and export again. A footprint whose origin is pin 1 (pin headers) shows up shifted in the
+preview: list it in `position_from_pads` and its position becomes the middle of its pads.
 Always check the rotations in the assembly preview.
 
 ## Updating the accepted baseline
