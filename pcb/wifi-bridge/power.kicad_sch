@@ -7414,7 +7414,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1"
+		(property "Value" "0.47"
 			(at 139.7 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7425,7 +7425,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 140.462 67.31 90)
 			(hide yes)
 			(show_name no)
@@ -7458,7 +7458,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22936"
+		(property "LCSC" "C2930327"
 			(at 142.24 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -7479,98 +7479,6 @@
 			(project "wifi-bridge"
 				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
 					(reference "R45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 67.31 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f31c0e6b-242c-4a75-a0b5-0885f4c42520")
-		(property "Reference" "R46"
-			(at 147.32 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "1"
-			(at 147.32 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 148.082 67.31 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "SW-node RC snubber, DNP (escape hatch if the 31-44 MHz ringing stays): footprint right at U1 SW / L1, short GND."
-			(at 149.86 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22936"
-			(at 149.86 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "daa26f77-0321-4024-9100-46cd4584a3ed")
-		)
-		(pin "2"
-			(uuid "2c1985e0-cde3-4de0-a01c-6bee7d2fcb63")
-		)
-		(instances
-			(project "wifi-bridge"
-				(path "/f728d885-9b4e-5f80-bfae-05613b22dca6/e62cbf99-e0fa-53c1-8f24-0dc587a9bc4d"
-					(reference "R46")
 					(unit 1)
 				)
 			)
@@ -8270,26 +8178,6 @@
 		)
 		(uuid "62e12836-5529-4e6e-ba92-1ae86deb16bb")
 	)
-	(wire
-		(pts
-			(xy 142.24 63.5) (xy 149.86 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c72bde6c-88a5-493e-9cb4-4f09567aa436")
-	)
-	(wire
-		(pts
-			(xy 142.24 71.12) (xy 149.86 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a2472798-029d-4a62-a76c-352a5a8ca2dd")
-	)
 	(junction
 		(at 40.64 104.14)
 		(diameter 0)
@@ -8385,17 +8273,5 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "18e937d0-2b0c-409c-ab96-eda23cbbbe59")
-	)
-	(junction
-		(at 142.24 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "89ef8e36-00ee-4479-8ec4-3cafb7307e7a")
-	)
-	(junction
-		(at 142.24 71.12)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7abb45e4-40a7-43cb-812d-00b00402c111")
 	)
 )
