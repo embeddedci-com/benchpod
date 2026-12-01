@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs jlc_export.py with a Python that has KiCad's pcbnew module.
+# Override with KICAD_PYTHON=/path/to/python3.
+HERE=$(cd "$(dirname "$0")" && pwd)
+PY=${KICAD_PYTHON:-}
+if [ -z "$PY" ]; then
+  for c in /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
+           /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 \
+           /usr/lib/kicad/bin/python3 python3; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import pcbnew' >/dev/null 2>&1; then PY=$c; break; fi
+  done
+fi
+[ -n "$PY" ] || { echo "No Python with pcbnew found. Install KiCad or set KICAD_PYTHON." >&2; exit 3; }
+exec "$PY" "$HERE/jlc_export.py" "$@"
