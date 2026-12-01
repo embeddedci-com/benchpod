@@ -148,7 +148,7 @@
         "parity_warnings": {}
       },
       "order_options": {
-        "pcba_note": "CONFIRM: J1 is a through-hole header. Check that standard assembly takes it, or solder it by hand."
+        "pcba_note": "JLC assembles all 9 parts, J1 (through-hole header) included. Check the through-hole fee in the quote; if it is high, drop J1 from the BOM and solder it by hand."
       }
     }
   }
