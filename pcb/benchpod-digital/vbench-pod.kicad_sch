@@ -12817,7 +12817,7 @@
 		)
 		(uuid "d8add2ad-50b0-453c-b4f4-4c071191be4c")
 	)
-	(label "NRST"
+	(label "NRST_MCU"
 		(at 91.44 160.02 0)
 		(effects
 			(font
@@ -13327,7 +13327,7 @@
 				(justify left top)
 			)
 		)
-		(pin "NRST" bidirectional
+		(pin "NRST_MCU" bidirectional
 			(at 88.9 160.02 0)
 			(uuid "5e960773-3140-4882-b8e1-8af9a75f8af0")
 			(effects
@@ -14457,7 +14457,7 @@
 				(justify left)
 			)
 		)
-		(pin "NRST" bidirectional
+		(pin "NRST_MCU" bidirectional
 			(at 152.4 160.02 180)
 			(uuid "45925c39-bcab-4ec5-87fa-9b9b126c4326")
 			(effects
