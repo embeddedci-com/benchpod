@@ -54,7 +54,7 @@ It is built from two stacked boards: a **digital board** (power, flashing, logic
 | Logic analyzer / GPIO | 14 channels, 1.8 V or 3.3 V, up to 12 MS/s, 48 MS/s change capture |
 | Protocols | SWD (CMSIS-DAP), UART, SPI, I2C sensor emulation, GPS emulation, CAN and CAN FD |
 | ADC | 16-bit, 400 kS/s, ±30 V, BNC |
-| DAC | 16-bit, 0-3.3 V, 0-5 V and ±12 V outputs, up to 889 kS/s |
+| DAC | 16-bit, 0-3.3 V, 0-5 V and ±12 V outputs, up to 873 kS/s |
 | Current loop | 4-20 mA input and two-wire 4-20 mA output |
 | Network | Ethernet 10/100, USB, optional Wi-Fi bridge, EmbeddedCI cloud |
 | Size | 98.6 x 122.5 mm footprint, two stacked boards |
@@ -272,7 +272,7 @@ Typical values at 25 °C, with the pod powered from a 5 V USB-C supply.
 | Outputs | 0-3.3 V, 0-5 V, ±12 V |
 | Output impedance | 49.9 Ω series resistor on each output |
 | Accuracy after DMM calibration | 0-3.3 V and 0-5 V: within ±0.4 mV; ±12 V: within ±0.8 mV (mid-scale, no load) |
-| Update rate | Up to 889 kS/s |
+| Update rate | Up to 873 kS/s |
 | Waveforms | Sine, square, sawtooth, arbitrary; replay of recorded signals up to 4 M samples |
 
 </div>
