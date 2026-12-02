@@ -312,7 +312,7 @@ Typical values at 25 °C, with the pod powered from a 5 V USB-C supply.
 | Green | DUT power on |
 | Short cyan flash | A command ran |
 | Blue | Deep capture or replay running |
-| Magenta | Firmware update in progress |
+| Blue, slow blink | Firmware update in progress |
 | Blinking red | DUT power fault (current limit or overvoltage) |
 | Solid red | Self-test failed, or safe mode |
 | Off | Idle |
