@@ -47,7 +47,9 @@ All checks run before any fab file is written. One FAIL means exit code 1, no fa
 - `manifest.json`: board, revision, git commit, dirty flag, KiCad version, time, check results, counts and the SHA-256 of every file
 
 Positions are measured from the board's drill/place file origin with Y up, the same frame as the
-gerbers and drill files. Rotation is KiCad's orientation. If a footprint needs a correction in
+gerbers and drill files. Rotation is KiCad's orientation for top parts and 180 minus KiCad's orientation
+for bottom parts (JLC reads the bottom mirrored; the same rule as kicad-jlcpcb-tools). Without the mirror,
+polarized bottom parts at 0 or 180 degrees are placed turned around. If a footprint needs a correction in
 JLCPCB's preview, put it in `rotation_offsets` for that board in `boards.json` (footprint name to
 degrees) and export again. A footprint whose origin is pin 1 (pin headers) shows up shifted in the
 preview: list it in `position_from_pads` and its position becomes the middle of its pads.

@@ -552,7 +552,11 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
     for ref in sorted(asm, key=natural_key):
         p = asm[ref]
         groups.setdefault((p['value'], p['fpname'], p['lcsc']), []).append(ref)
-        rot = (p['rot'] + offsets.get(p['fpname'], 0)) % 360
+        # JLC reads bottom rotations mirrored on the Y axis: 180 - KiCad's orientation (the same rule as
+        # kicad-jlcpcb-tools). Parts at 90/270 come out the same; at 0/180 they differ by 180, which turns
+        # polarized bottom parts (SOT, diodes) around. The footprint offset applies after the mirror.
+        base = (180 - p['rot']) if p['bottom'] else p['rot']
+        rot = (base + offsets.get(p['fpname'], 0)) % 360
         px, py = (p['pad_x'], p['pad_y']) if p['fpname'] in from_pads else (p['x'], p['y'])
         cpl.append([ref, '%.4fmm' % ((px - x0) / NM), '%.4fmm' % ((y1 - py) / NM),
                     'B' if p['bottom'] else 'T', '%g' % rot])
