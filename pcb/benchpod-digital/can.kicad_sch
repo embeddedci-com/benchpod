@@ -306,14 +306,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "lcsc_lib:SN74LVC2G66DCUR"
+		(symbol "lcsc_imported:TS3USB221ARSER_C128396"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 8.89 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -322,8 +322,8 @@
 					)
 				)
 			)
-			(property "Value" "SN74LVC2G66DCUR"
-				(at 0 -8.89 0)
+			(property "Value" "TS3USB221ARSER"
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -332,8 +332,8 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:VSSOP-8_L2.1-W2.4-P0.50-LS3.2-BR"
-				(at 0 -11.43 0)
+			(property "Footprint" "lcsc_footprints:C128396_UQFN-10_L2.0-W1.5-P0.50-BL"
+				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -343,8 +343,8 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Analog-Switches_TI_SN74LVC2G66DCUR_SN74LVC2G66DCUR_C181970.html"
-				(at 0 -13.97 0)
+			(property "Datasheet" "https://lcsc.com/product-detail/USB_TI_TS3USB221ARSER_TS3USB221ARSER_C128396.html"
+				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -365,8 +365,8 @@
 					)
 				)
 			)
-			(property "Manufacturer" "TI(德州仪器)"
-				(at 0 -16.51 0)
+			(property "Manufacturer" "Texas Instruments"
+				(at 0 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -376,8 +376,8 @@
 					)
 				)
 			)
-			(property "MPN" "SN74LVC2G66DCUR"
-				(at 0 -19.05 0)
+			(property "MPN" "TS3USB221ARSER"
+				(at 0 -20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -387,8 +387,8 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C181970"
-				(at 0 -21.59 0)
+			(property "LCSC" "C128396"
+				(at 0 -22.86 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -398,7 +398,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "74 Series"
+			(property "ki_keywords" "USB ICs"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -409,10 +409,10 @@
 					)
 				)
 			)
-			(symbol "SN74LVC2G66DCUR_0_1"
+			(symbol "TS3USB221ARSER_C128396_0_1"
 				(rectangle
-					(start -7.62 6.35)
-					(end 7.62 -6.35)
+					(start -7.62 8.13)
+					(end 7.62 -8.13)
 					(stroke
 						(width 0)
 						(type default)
@@ -422,7 +422,7 @@
 					)
 				)
 				(circle
-					(center -6.98 5.71)
+					(center -6.35 6.86)
 					(radius 0.38)
 					(stroke
 						(width 0)
@@ -432,10 +432,21 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
-					(at -10.16 3.81 0)
+				(circle
+					(center -6.35 6.86)
+					(radius 0.38)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -10.16 5.08 0)
 					(length 2.54)
-					(name "1A"
+					(name "1D+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -450,10 +461,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at -10.16 1.27 0)
+				(pin passive line
+					(at -10.16 2.54 0)
 					(length 2.54)
-					(name "1B"
+					(name "1D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -468,10 +479,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at -10.16 -1.27 0)
+				(pin passive line
+					(at -10.16 0 0)
 					(length 2.54)
-					(name "2C"
+					(name "2D+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -486,10 +497,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at -10.16 -3.81 0)
+				(pin passive line
+					(at -10.16 -2.54 0)
 					(length 2.54)
-					(name "GND"
+					(name "2D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -504,10 +515,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at 10.16 -3.81 180)
+				(pin power_in line
+					(at -10.16 -5.08 0)
 					(length 2.54)
-					(name "2A"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -522,10 +533,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at 10.16 -1.27 180)
+				(pin passive line
+					(at 10.16 -5.08 180)
 					(length 2.54)
-					(name "2B"
+					(name "~{OE}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -540,10 +551,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at 10.16 1.27 180)
+				(pin passive line
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(name "1C"
+					(name "D-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -558,8 +569,44 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at 10.16 3.81 180)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 10.16 5.08 180)
 					(length 2.54)
 					(name "VCC"
 						(effects
@@ -568,7 +615,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1146,6 +1193,17 @@
 		)
 		(uuid "2e6b879f-b199-41f9-a700-fec1def869cd")
 	)
+	(text "U24 pins 7 and 8 form the termination midpoint.\nS low (reset) selects unused port 1. Termination is off.\nS high selects port 2. Both switches are in series with R176 and R18."
+		(exclude_from_sim no)
+		(at 187.96 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "449eb8cc-b27c-446b-9e97-e7d39b063b10")
+	)
 	(junction
 		(at 104.14 104.14)
 		(diameter 0)
@@ -1194,6 +1252,44 @@
 		(color 0 0 0 0)
 		(uuid "d46f8663-0e05-48c8-98fa-0471c5ac8819")
 	)
+	(no_connect
+		(at 215.9 129.54)
+		(uuid "cae0ec10-af21-4a00-b834-4c70169f1112")
+	)
+	(no_connect
+		(at 215.9 132.08)
+		(uuid "a0cb0798-4195-49fc-9a07-8d2300ca4200")
+	)
+	(wire
+		(pts
+			(xy 236.22 134.62) (xy 238.76 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35a9daac-b4ad-4c6f-ad36-a819aeb7ff76")
+	)
+	(wire
+		(pts
+			(xy 238.76 134.62) (xy 238.76 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cacd063-3ee7-4683-9621-732e607614e1")
+	)
+	(wire
+		(pts
+			(xy 236.22 137.16) (xy 238.76 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05a096b0-2fbd-4147-951e-09369089bbc0")
+	)
 	(wire
 		(pts
 			(xy 88.9 104.14) (xy 95.25 104.14)
@@ -1206,7 +1302,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 132.08) (xy 215.9 132.08)
+			(xy 190.5 137.16) (xy 215.9 137.16)
 		)
 		(stroke
 			(width 0)
@@ -1216,7 +1312,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 109.22) (xy 170.18 129.54)
+			(xy 170.18 109.22) (xy 170.18 134.62)
 		)
 		(stroke
 			(width 0)
@@ -1246,16 +1342,6 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 137.16) (xy 238.76 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1034010b-26c1-4a4d-991f-017fd673bac1")
-	)
-	(wire
-		(pts
 			(xy 156.21 149.86) (xy 177.8 149.86)
 		)
 		(stroke
@@ -1276,7 +1362,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 132.08) (xy 190.5 142.24)
+			(xy 190.5 137.16) (xy 190.5 142.24)
 		)
 		(stroke
 			(width 0)
@@ -1316,23 +1402,13 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 129.54) (xy 215.9 129.54)
+			(xy 170.18 134.62) (xy 215.9 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "3040ad5b-c95b-480f-bbba-17dfb78ad18e")
-	)
-	(wire
-		(pts
-			(xy 236.22 134.62) (xy 238.76 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30fbecb4-e9eb-48bd-a787-42499543338f")
 	)
 	(wire
 		(pts
@@ -1524,18 +1600,8 @@
 		)
 		(uuid "f4b8b70d-0cce-443e-aaf6-1dffd67d9eb3")
 	)
-	(wire
-		(pts
-			(xy 213.36 134.62) (xy 215.9 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc0119c3-2a74-49d1-a876-07ca89588014")
-	)
 	(label "CAN_PIN_N"
-		(at 195.58 132.08 0)
+		(at 195.58 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1545,7 +1611,7 @@
 		(uuid "1d115a16-0366-403b-ba15-d494a3cc5dfe")
 	)
 	(label "CAN_PIN_P"
-		(at 195.58 129.54 0)
+		(at 195.58 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1553,36 +1619,6 @@
 			(justify left bottom)
 		)
 		(uuid "2bd86295-bbcf-4c43-9411-04e0f1cd0eb5")
-	)
-	(label "CAN_PIN_P"
-		(at 238.76 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "46ef6882-2b05-4735-83bb-934ccef26969")
-	)
-	(label "CAN_TERM_CTRL"
-		(at 213.36 134.62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6431b50c-6919-41e3-b5dc-b5fe8c263084")
-	)
-	(label "CAN_PIN_N"
-		(at 238.76 134.62 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b3290644-271e-4e05-a6fb-4f969cc445f0")
 	)
 	(hierarchical_label "CAN+"
 		(shape bidirectional)
@@ -2016,7 +2052,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 215.9 137.16 0)
+		(at 215.9 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2026,7 +2062,7 @@
 		(dnp no)
 		(uuid "2abf7095-8577-4ec0-833f-13568d82271d")
 		(property "Reference" "#PWR0394"
-			(at 215.9 137.16 0)
+			(at 215.9 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2037,7 +2073,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 215.9 140.97 0)
+			(at 215.9 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2047,7 +2083,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 137.16 0)
+			(at 215.9 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2058,7 +2094,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 137.16 0)
+			(at 215.9 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2069,7 +2105,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 137.16 0)
+			(at 215.9 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2091,8 +2127,8 @@
 		)
 	)
 	(symbol
-		(lib_id "lcsc_lib:SN74LVC2G66DCUR")
-		(at 226.06 133.35 0)
+		(lib_id "power:GND")
+		(at 236.22 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2100,7 +2136,82 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(uuid "8c597315-b9ed-4961-96a1-60a92eb7b2cb")
+		(property "Reference" "#PWR0901"
+			(at 236.22 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 236.22 143.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 236.22 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8f0edc11-0967-4c44-a9ea-1e76f1d808e2")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/24cab4cb-0c57-4401-bf4b-34f02b11f33d"
+					(reference "#PWR0901")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "lcsc_imported:TS3USB221ARSER_C128396")
+		(at 226.06 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
 		(uuid "3f89acd3-b3c2-4750-bf54-9521ed0f20ae")
 		(property "Reference" "U24"
 			(at 226.06 121.92 0)
@@ -2112,7 +2223,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74LVC2G66DCUR"
+		(property "Value" "TS3USB221ARSER"
 			(at 226.06 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2122,8 +2233,8 @@
 				)
 			)
 		)
-		(property "Footprint" "lcsc:VSSOP-8_L2.1-W2.4-P0.50-LS3.2-BR"
-			(at 226.06 144.78 0)
+		(property "Footprint" "lcsc_footprints:C128396_UQFN-10_L2.0-W1.5-P0.50-BL"
+			(at 226.06 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2133,8 +2244,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Analog-Switches_TI_SN74LVC2G66DCUR_SN74LVC2G66DCUR_C181970.html"
-			(at 226.06 147.32 0)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/ts3usb221a"
+			(at 226.06 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2145,7 +2256,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 226.06 133.35 0)
+			(at 226.06 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2155,8 +2266,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI(德州仪器)"
-			(at 226.06 149.86 0)
+		(property "LCSC" "C128396"
+			(at 226.06 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2166,8 +2277,8 @@
 				)
 			)
 		)
-		(property "MPN" "SN74LVC2G66DCUR"
-			(at 226.06 152.4 0)
+		(property "MPN" "TS3USB221ARSER"
+			(at 226.06 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2176,96 +2287,36 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(property "LCSC Part" "C181970"
-			(at 226.06 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C181970"
-			(at 226.06 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ProductID" ""
-			(at 226.06 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 226.06 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KLC_S3.3" ""
-			(at 226.06 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KLC_S4.1" ""
-			(at 226.06 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "40834bc7-c605-44b1-80cb-089893cdc202")
-		)
-		(pin "8"
-			(uuid "2f654d9f-a243-4c17-812d-c32e8cdb521c")
-		)
-		(pin "2"
-			(uuid "53a77bb1-eccb-4e7f-9bc1-f87690471bec")
 		)
 		(pin "1"
-			(uuid "5eed151e-8a5a-493b-a11c-be8dc73dda3a")
+			(uuid "d6991568-1ba0-48fd-ba21-d667602920e1")
+		)
+		(pin "2"
+			(uuid "d1ee5960-e4ea-40f9-a739-5848b9a58e22")
 		)
 		(pin "3"
-			(uuid "7e794a61-e7b8-403f-9153-eb5e64125640")
+			(uuid "982c88d4-622f-4cd2-a301-dfb6835bb366")
+		)
+		(pin "4"
+			(uuid "57f9adab-3314-44d8-9e02-39e85f520a4a")
 		)
 		(pin "5"
-			(uuid "77066f71-539e-4fe8-83b9-10086d84e5d0")
-		)
-		(pin "7"
-			(uuid "3329b50f-9c46-40a3-a04d-f32d4ab20250")
+			(uuid "e973078e-5bba-4852-b995-6d647de4165b")
 		)
 		(pin "6"
-			(uuid "ca9daa86-32fa-4471-907e-ab759a5cbed4")
+			(uuid "6010cb04-6969-4255-bac0-112c8425be97")
+		)
+		(pin "7"
+			(uuid "67bcba5c-9a4a-438d-ae47-42a418ba77a4")
+		)
+		(pin "8"
+			(uuid "529e1fe5-9ac9-40c7-982a-5cc0133b94ee")
+		)
+		(pin "9"
+			(uuid "9ffea48f-7ded-48cf-b6ee-542aa5472180")
+		)
+		(pin "10"
+			(uuid "b866196e-4b69-4ba4-bbf8-e732c7b7c889")
 		)
 		(instances
 			(project "vbench-pod"
