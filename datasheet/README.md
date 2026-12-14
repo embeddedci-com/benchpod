@@ -1,6 +1,7 @@
 # BenchPod datasheet
 
-Source of the BenchPod datasheets (PDFs), one per board generation, plus the Wi-Fi bridge accessory:
+Source of the BenchPod datasheets (PDFs), one per board generation, plus the Wi-Fi bridge accessory.
+There is no v4 datasheet yet. `datasheet.md` covers digital v3r3 with analog v3-r4 (1.8 V or 3.3 V I/O, no level shifters). v4 (digital v3r4 + analog v3r5) adds built-in 5 V I/O (LSF0108 level shifting, switchable pulls).
 
 | Source | PDF | Covers |
 |---|---|---|
@@ -27,10 +28,9 @@ make pdf        # BenchPod-datasheet.pdf only
 make bridge     # BenchPod-WiFi-bridge-datasheet.pdf only
 make v3         # BenchPod-v3-datasheet.pdf only
 make geometry   # after a new board tag: update the tags in figures/extract_geometry.py first
-make upload     # publish the PDF to the website's Downloads page (needs the Spaces S3_* variables)
-make upload-bridge  # same for the Wi-Fi bridge datasheet
-make upload-v3      # same for the v3 single-board datasheet
 ```
+
+The PDFs are published to the website by the maintainers.
 
 Needs Python 3 and Google Chrome (set `CHROME=` for another Chromium). The first `make` creates `.venv`.
 
