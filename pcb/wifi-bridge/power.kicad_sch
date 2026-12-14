@@ -5167,7 +5167,7 @@
 				)
 			)
 		)
-		(property "Description" "U1 input cap (TI: 4.7 uF), right across U1 pins 3 (VIN) and 2 (GND) with C20. Total VBUS-side capacitance stays under the USB 10 uF limit (C21 4.7 uF + C2 4.7 uF + C20/C28)."
+		(property "Description" "U1 input capacitor across pins 3 (VIN) and 2 (GND) with C20. C21 and C28 on VBUS plus C2 and C20 on +5V total 9.6 uF nominal. The hot-plug damper adds C31 (22 uF) in series with R45 (0.47 ohm), bringing the nominal total to 31.6 uF. Verify USB inrush and hot-plug voltage on hardware."
 			(at 165.1 49.53 0)
 			(hide yes)
 			(show_name no)
