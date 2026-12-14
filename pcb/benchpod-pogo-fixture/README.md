@@ -6,7 +6,7 @@ groups of test pads on the bottom of the pod:
 - **J10** (6 pads, right of the STM32): SWD, NRST and the USART2 console.
 - **J12** (2 pads, next to the input eFuse U57): 5 V and GND.
 
-The fixture board lies flat in a printed stand with a toggle clamp lever Per pod: drop the pod onto the stand's posts, push the lever down, flash,
+The fixture board lies flat in a printed stand with a toggle clamp lever. Per pod: drop the pod onto the stand's posts, push the lever down, flash,
 lift the lever.
 
 The board is drawn in the same coordinates as `../benchpod-digital/vbench-pod.kicad_pcb`, so every
