@@ -22449,7 +22449,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 215.9) (xy 327.66 215.9)
+			(xy 311.15 215.9) (xy 331.47 215.9)
 		)
 		(stroke
 			(width 0)
@@ -22459,7 +22459,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 215.9) (xy 327.66 229.87)
+			(xy 331.47 215.9) (xy 331.47 229.87)
 		)
 		(stroke
 			(width 0)
@@ -22469,7 +22469,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 229.87) (xy 345.44 229.87)
+			(xy 331.47 229.87) (xy 345.44 229.87)
 		)
 		(stroke
 			(width 0)
@@ -22489,7 +22489,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 218.44) (xy 322.58 218.44)
+			(xy 311.15 218.44) (xy 318.77 218.44)
 		)
 		(stroke
 			(width 0)
@@ -22499,7 +22499,7 @@
 	)
 	(wire
 		(pts
-			(xy 322.58 218.44) (xy 322.58 237.49)
+			(xy 318.77 218.44) (xy 318.77 237.49)
 		)
 		(stroke
 			(width 0)
@@ -22509,7 +22509,7 @@
 	)
 	(wire
 		(pts
-			(xy 322.58 237.49) (xy 345.44 237.49)
+			(xy 318.77 237.49) (xy 322.58 237.49)
 		)
 		(stroke
 			(width 0)
@@ -23393,6 +23393,258 @@
 			(project "vbench-pod"
 				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/912decfe-2152-478c-90a9-82a2e6c8d6ce"
 					(reference "#FLG0010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 322.58 237.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c8d4f478-3fea-41d3-924f-ffad6f104790")
+	)
+	(wire
+		(pts
+			(xy 322.58 237.49) (xy 345.44 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6caa3000-447d-4bfd-baba-3078d3cdf7aa")
+	)
+	(wire
+		(pts
+			(xy 322.58 233.68) (xy 322.58 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f54b3d26-ab20-4f87-8b2b-c39cabab72ba")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 322.58 229.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "000f2626-d93e-42ed-bc07-fdb1681674a9")
+		(property "Reference" "R194"
+			(at 325.12 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 325.12 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 320.802 229.87 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ProductID" ""
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KLC_S3.3" ""
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KLC_S4.1" ""
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLC_DNF" ""
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b785c1a1-39d8-4fdb-9420-8311a3925a98")
+		)
+		(pin "1"
+			(uuid "7f01fe89-8de6-4698-b8b3-9b0f02aaf914")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/912decfe-2152-478c-90a9-82a2e6c8d6ce"
+					(reference "R194")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 322.58 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "30d1073a-92e9-4db6-96a5-b0714dfc8823")
+		(property "Reference" "#PWR0288"
+			(at 322.58 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 322.58 222.504 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 322.58 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8a8dd64-0463-4aed-94d7-6515e78d260f")
+		)
+		(instances
+			(project "vbench-pod"
+				(path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/912decfe-2152-478c-90a9-82a2e6c8d6ce"
+					(reference "#PWR0288")
 					(unit 1)
 				)
 			)
