@@ -3176,26 +3176,6 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 63.5) (xy 91.44 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "269c6c17-7299-4f29-8737-2044f82412e6")
-	)
-	(wire
-		(pts
-			(xy 91.44 63.5) (xy 96.52 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b504585-b4f5-41c4-a7da-20fa525d3162")
-	)
-	(wire
-		(pts
 			(xy 91.44 66.04) (xy 96.52 66.04)
 		)
 		(stroke
@@ -3203,16 +3183,6 @@
 			(type default)
 		)
 		(uuid "53cdfdb6-cc4f-4288-a7ad-8c0e23c77213")
-	)
-	(wire
-		(pts
-			(xy 91.44 63.5) (xy 91.44 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b0b326e-946e-4be0-b895-f49b0fdde780")
 	)
 	(wire
 		(pts
@@ -3263,12 +3233,6 @@
 		(uuid "49e2acd0-b8c7-42f1-be2c-5e7964f1edea")
 	)
 	(junction
-		(at 91.44 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "04fa6c95-4954-42dd-92b3-e7e1762eb80d")
-	)
-	(junction
 		(at 121.92 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3280,4 +3244,6 @@
 		(color 0 0 0 0)
 		(uuid "8fb7287f-cebb-4fbc-9845-0c8bac48c0c4")
 	)
+	(wire (pts (xy 63.5 63.5) (xy 96.52 63.5)) (stroke (width 0) (type default)) (uuid "53718530-847f-449f-9f10-cc5e3dc7f6b5"))
+	(global_label "ANA_LDO_EN" (shape input) (at 91.44 66.04 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "201546dd-3354-4fa4-b827-c9e4e976c6b3"))
 )
