@@ -13257,7 +13257,7 @@
 	(label "BOOST_VIN"  (at 55.88 99.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5d4e90d1-fcf6-41ff-8cf4-e42ae2aab2bd"))
 	(wire (pts (xy 63.5 109.22) (xy 63.5 119.38)) (stroke (width 0) (type default)) (uuid "c042d474-0859-4480-83b4-692a4c173a73"))
 	(wire (pts (xy 63.5 119.38) (xy 68.58 119.38)) (stroke (width 0) (type default)) (uuid "23b1ba6e-f40c-4ad3-917d-9e6cb0fc6a91"))
-	(label "LDO_5V5_EN"  (at 68.58 119.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2815edda-4a1f-4fcb-b0d6-c0f1869ff4a6"))
+	(global_label "ANA_BIAS_EN" (shape input) (at 68.58 119.38 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2815edda-4a1f-4fcb-b0d6-c0f1869ff4a6"))
 	(symbol
         (lib_id "lcsc_imported:NCV308SNADJT1G") (at 298.45 133.35 0)
         (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
@@ -13279,7 +13279,7 @@
         (instances (project "vbench-pod" (path "/745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9/af2b1f56-0fad-488e-8f0a-22dbdcc7b8d4/1aad5f33-a35d-4973-af10-a82749a55cf4" (reference "U67") (unit 1))))
     )
 	(rectangle (start 209.55 80.01) (end 387.35 166.37) (stroke (width 0) (type dash)) (fill (type none)) (uuid "ac3f8eea-8ed3-4863-bb3d-bde1e60c4977"))
-	(text "U50 enable after FB7 (5.95 V nominal falling threshold)" (exclude_from_sim no) (at 212.09 85.09 0) (effects (font (size 1.8288 1.8288)) (justify left bottom)) (uuid "3a3914c7-7e21-47a7-b01c-18c6e519f44e"))
+	(text "U50 and U41 enable after FB7 (5.95 V nominal falling threshold)" (exclude_from_sim no) (at 212.09 85.09 0) (effects (font (size 1.8288 1.8288)) (justify left bottom)) (uuid "3a3914c7-7e21-47a7-b01c-18c6e519f44e"))
 	(label "BOOST_VIN"  (at 234.95 97.79 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "674f0dde-61fc-4c24-8708-d0d71b8fa8bf"))
 	(symbol
 		(lib_id "Device:R")
@@ -15334,7 +15334,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "82k"
+		(property "Value" "10k"
 			(at 327.66 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15345,7 +15345,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 323.342 123.19 90)
 			(hide yes)
 			(show_name no)
@@ -15378,7 +15378,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23254"
+		(property "LCSC" "C25744"
 			(at 325.12 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -15486,7 +15486,7 @@
 
 			)
 		)
-		(property "Value" "34.8k"
+		(property "Value" "10k"
 			(at 337.82 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15530,7 +15530,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2998092"
+		(property "LCSC" "C25744"
 			(at 337.82 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -15614,7 +15614,7 @@
 	(wire (pts (xy 341.63 133.35) (xy 350.52 133.35)) (stroke (width 0) (type default)) (uuid "7593ed69-5e26-49ec-92f9-bb40abb6de60"))
 	(junction (at 350.52 133.35) (diameter 0) (color 0 0 0 0) (uuid "ec2c92b4-314a-4af3-9bbe-4029fbbd54cf"))
 	(wire (pts (xy 350.52 133.35) (xy 356.87 133.35)) (stroke (width 0) (type default)) (uuid "8888b2a4-b83c-4e5e-b166-73de68d98db8"))
-	(label "LDO_5V5_EN"  (at 356.87 133.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b00d3160-5674-482b-beed-0e8aae04a644"))
+	(global_label "ANA_BIAS_EN" (shape output) (at 356.87 133.35 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b00d3160-5674-482b-beed-0e8aae04a644"))
 	(wire (pts (xy 350.52 133.35) (xy 350.52 138.43)) (stroke (width 0) (type default)) (uuid "73251f26-83a4-48eb-9dfd-61a47069485e"))
 	(symbol
 		(lib_id "Device:R")
@@ -15639,7 +15639,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "82k"
+		(property "Value" "34.8k"
 			(at 353.06 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15650,7 +15650,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 348.742 142.24 90)
 			(hide yes)
 			(show_name no)
@@ -15683,7 +15683,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23254"
+		(property "LCSC" "C2998092"
 			(at 350.52 142.24 0)
 			(hide yes)
 			(show_name no)
