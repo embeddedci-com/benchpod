@@ -2074,12 +2074,6 @@
 		(uuid "7d1e8deb-c556-49ed-a2a9-138787d61878")
 	)
 	(junction
-		(at 60.96 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8861c1ca-9d82-4288-990e-e97f7358278c")
-	)
-	(junction
 		(at 72.39 149.86)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2381,16 +2375,6 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 55.88) (xy 60.96 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75ffc562-8226-4f50-8b4c-3fb599081265")
-	)
-	(wire
-		(pts
 			(xy 142.24 71.12) (xy 157.48 71.12)
 		)
 		(stroke
@@ -2488,16 +2472,6 @@
 			(type default)
 		)
 		(uuid "a078a1fc-a879-4c46-8847-1ebeff3edbfd")
-	)
-	(wire
-		(pts
-			(xy 50.8 55.88) (xy 60.96 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1a670cf-7046-448d-ba43-c9aef18bf594")
 	)
 	(wire
 		(pts
@@ -2608,16 +2582,6 @@
 			(type default)
 		)
 		(uuid "c3959d0a-0d1c-4b60-b84d-355d0141af49")
-	)
-	(wire
-		(pts
-			(xy 60.96 55.88) (xy 76.2 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5f51988-37cc-43f3-8553-ed668d48b84c")
 	)
 	(wire
 		(pts
@@ -11829,4 +11793,7 @@
 			(page "1")
 		)
 	)
+	(wire (pts (xy 50.8 55.88) (xy 76.2 55.88)) (stroke (width 0) (type default)) (uuid "7978973f-9f40-4916-8b95-52651716877e"))
+	(global_label "BUCK_EN" (shape input) (at 60.96 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6330a3b9-dc6a-4ed0-a428-5a98ff331a08"))
+	(text "U57 releases BUCK_EN after eFuse inrush. C119 sets the 3.3 V ramp." (exclude_from_sim no) (at 20.32 105.41 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a43c5872-c795-48b1-a9fa-c49df60f1644"))
 )
