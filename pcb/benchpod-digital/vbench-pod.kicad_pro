@@ -188,6 +188,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -199,6 +200,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -210,6 +212,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -518,6 +521,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -608,8 +612,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "Power-ext",
@@ -930,7 +934,7 @@
         "uuid": "745fcf4b-2e0b-4fc4-95c0-f2e3fd40beb9"
       }
     ],
-    "used_designators": "U3,U5,U11-17,U28,U35,#PWR14,#PWR32-33,#PWR35,#PWR39,#PWR41,#PWR47,#PWR63-64,#PWR80,#PWR108,#PWR114,#PWR176,#PWR206,#PWR211-212,#PWR214,#PWR220,#PWR222-223,#PWR225,#PWR227-228,#PWR268,#PWR275,#PWR331,#PWR333,#PWR349,#PWR370-372,#PWR381,#PWR415-438,#PWR440-448,#PWR556,D12,D19-21,D24,C9-10,C48,C59,C61-67,C97,C103,C147,C253-260,R7,R20,R27,R41,R81-82,R90-95,R138,R163-179,USB1,H2,H4,H11-12,L1,CN1,#FLG1",
+    "used_designators": "#FLG1,#PWR14,#PWR32-33,#PWR35,#PWR39,#PWR41,#PWR47,#PWR63-64,#PWR80,#PWR108,#PWR114,#PWR176,#PWR206,#PWR211-212,#PWR214,#PWR220,#PWR222-223,#PWR225,#PWR227-228,#PWR268,#PWR275,#PWR331,#PWR333,#PWR349,#PWR370-372,#PWR381,#PWR415-438,#PWR440-448,#PWR556,C9-10,C48,C59,C61-67,C97,C103,C147,C253-260,CN1,D12,D19-21,D24,H2,H4,H11-12,L1,R7,R20,R27,R41,R81-82,R90-95,R138,R163-179,U3,U5,U11-17,U28,U35,USB1",
     "variants": []
   },
   "sheets": [
