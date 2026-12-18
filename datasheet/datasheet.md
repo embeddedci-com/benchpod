@@ -239,6 +239,17 @@ Typical values at 25 °C, with the pod powered from a 5 V USB-C supply.
 | GPS | NMEA 0183 emulation over UART, up to 10 Hz |
 | CAN | Classic CAN and CAN FD: 10 kbit/s to 1 Mbit/s arbitration, CAN FD data phase up to 8 Mbit/s (for example 2 or 5 Mbit/s) with up to 64-byte frames, switchable termination |
 
+### SPI pull-ups on digital v4 only
+
+The v3r3 board covered by the preceding tables does not support 5 V I/O. On digital v4 with the updated firmware, the SPI master automatically pulls SCK, MOSI and CS up to the 5 V I/O reference. Use the actual clock reported by `spi_start` to determine the setting.
+
+| SPI clock | Automatic pull-up per output at 5 V |
+|---|---|
+| Up to and including 4 MHz | 2.2 kΩ |
+| Above 4 MHz | 2.2 kΩ in parallel with 10 kΩ (about 1.8 kΩ) |
+
+MISO remains an input without an automatic pull-up. Manual settings, including off, take priority until restored to auto or reset. These settings apply only at 5 V. Verify high-level voltage and timing at the receiver with the intended wiring and load. The switching threshold does not guarantee a usable SPI rate.
+
 </div>
 <div class="keep" markdown="1">
 
