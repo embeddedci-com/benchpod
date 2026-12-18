@@ -10,6 +10,8 @@
 <div class="meta">Datasheet · Rev A · November 2026 · Digital board v3r3 with analog module v3-r4</div>
 </div>
 
+> This datasheet covers digital board v3r3 with analog module v3-r4. v4 (digital v3r4 + analog v3r5) adds built-in 5 V I/O (LSF0108 level shifting, switchable pulls) and is not covered here.
+
 <div class="columns" markdown="1">
 <div markdown="1">
 

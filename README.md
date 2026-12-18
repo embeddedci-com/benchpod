@@ -8,7 +8,7 @@
 
 Embedded teams often end up with a bench full of equipment that's hard to share, hard to automate, and difficult to use remotely. Setting up tests often means being physically present, and that doesn't scale well across a team.
 
-BenchPod is an attempt to make that easier. One board with sensor simulation over I2C and SPI, CAN bus, analog input and output, programmable power control, a logic analyzer, and an FPGA for fast protocol mocking, connected over WiFi so it can be shared across a team or accessed remotely. A Python SDK and pytest integration make it straightforward to go from manual bench work to automated tests without changing your setup.
+BenchPod is an attempt to make that easier. One board with sensor simulation over I2C and SPI, CAN bus, analog input and output, programmable power control, a logic analyzer, and an FPGA for fast protocol mocking, connected over Ethernet or USB (Wi-Fi through the separate Wi-Fi bridge) so it can be shared across a team or accessed remotely. A Python SDK and pytest integration make it straightforward to go from manual bench work to automated tests without changing your setup.
 
 This repo contains the KiCad source files for the board, plus the SPICE simulations used while designing the analog front ends.
 
@@ -18,23 +18,21 @@ This repo contains the KiCad source files for the board, plus the SPICE simulati
 
 ```
 pcb/
-  benchpod/                      # KiCad project for the analog + digital board
-    vbench-pod.kicad_pro         #   KiCad project file
-    vbench-pod.kicad_pcb         #   PCB layout
-    vbench-pod.kicad_sch         #   Top-level schematic
-    analog-power-v2.kicad_sch    #   Analog supply rails
-    analog-switching.kicad_sch   #   Analog signal routing / muxing
-    analog-to-digital-v2.kicad_sch  # ADC front end
-    digital-to-analog-v2.kicad_sch  # DAC output stage
-    LogicAnalyzer.kicad_sch      #   Logic analyzer
-    power.kicad_sch              #   Power control
-    ethernet.kicad_sch           #   Ethernet
-    usb.kicad_sch                #   USB
-    fp-lib-table                 #   Footprint library references
-    sym-lib-table                #   Symbol library references
-  benchpod-digital/              # KiCad project for the digital-only board (same sheet layout)
-  wifi-bridge/                   # KiCad project for the Wi-Fi bridge (Ethernet to Wi-Fi, USB-C powered)
+  benchpod-digital/              # Digital board (KiCad project, v3r2 to v4)
+    mcu, memory, fpga, LogicAnalyzer, la-pulls, headers, dut-power,
+    module-link, can, ethernet, usb, power, regulators
+  benchpod-analog/               # Analog module (v3r3 to v4)
+    analog-power-v2, analog-power-5v-6v, analog-power-logic-ref, analog-switching,
+    analog-to-digital-v2, digital-to-analog-v2, module-connector, power
+  wifi-bridge/                   # Wi-Fi bridge (Ethernet to Wi-Fi, USB-C powered)
+    esp32, ethernet, power, programming
+  benchpod-pogo-fixture/         # Pogo-pin fixture for flashing and testing v4 digital boards
   libs/                          # Shared symbol, footprint, and 3D-model libraries
+
+datasheet/                       # Datasheet sources (Markdown) and PDF build
+tools/
+  jlc/                           # JLCPCB export with safety checks
+  pcb/                           # Silkscreen helper for v4
 
 spice/                           # LTspice / ngspice simulations for the analog front ends
   adc-v1/  adc-v2/  dac-v2/
@@ -60,8 +58,8 @@ below to get the git tag with the exact design files for your board:
 | BenchPod v3r3-Digital | Digital only | `digital-v3r3` | `pcb/benchpod-digital` | 24-pin FFC connector (CN1) for the analog module. The module 5 V and the USB-A bridge 5 V are switched by SY6280AAC power switches, with TVS diodes on the 5 V outputs. 3.3 V buck becomes a TPS62130A with a 2.2 uH inductor. PSRAM in SOP-8. Ethernet EMI changes from the Microchip and TI reference designs: RJ45 chassis ground straight to GND, center taps fed through a 0 ohm resistor, 8.2 pF on the four data lines, a flow-through TPD4E05U06 ESD clamp. 100 nF + 470 pF at the J4, J5 and J6 terminals. Connectors placed for the enclosure. |
 | BenchPod v3-r3-analog | Analog module | `analog-v3r3` | `pcb/benchpod-analog` | First analog module: the analog section on its own board, connected to the v3r3 digital board by a 24-pin FFC (CN1). Front-panel connectors for the enclosure: a lead-free BNC for the ADC input (ready for 10x probes), pluggable terminal blocks for the DAC outputs (one 6-pin block) and the 4-20 mA loop. Module ID EEPROM. +3V3 from an AP2112K-3.3. |
 | BenchPod v3-r4-analog | Analog module | `analog-v3r4` | `pcb/benchpod-analog` | ADC low range: relay K5 switches the input divider from ±32.8 V to ±5.46 V for 6x the resolution. |
-| BenchPod v4-Digital | Digital only | `digital-v4` | `pcb/benchpod-digital` | First board with built-in 5 V I/O: an LSF0108 level shifter on every LA channel, 1.8, 3.3 or 5 V, J1 pin 21 as the switched and measured reference. Pull-up or pull-down with 10k, 2.2k or both on every channel (two TCA6416A). Switched DUT supplies on J1: pin 17 3.3 V behind a current-limited switch (SY6280AAC, about 1.45 A), pin 18 1.8 V from its own regulator (AP2112K-1.8, about 250 mA continuous). Current limit on the 3.3 V LA bank feed (SY6280AAC, about 0.68 A) and a 1k bleeder on J1 pin 21, with more decoupling at the level shifters and the pin 21 switch. Pull-ups on the two unused ROM bootloader inputs (PA10, PB5). ESD protection on the reset and boot buttons (100 nF and a series resistor at each switch). Labels and pin-1 marks on the power terminals. USB-A host port for the DUT's own USB (flashing and USB host). Second board revision strap. Memory-mapped W25Q. Not built yet. |
-| BenchPod v4-Analog | Analog module | `analog-v4` | `pcb/benchpod-analog` | 4-20 mA input behind a 30 mA limiter with a 100 ohm sense resistor. DAC clock and data swapped on the flat cable (pairs with the v4 digital board). More ESD clamps. Labels and pin-1 marks on the terminals. Module EEPROM revision 4.0. Not built yet. |
+| BenchPod v4-Digital | Digital only | `digital-v4` | `pcb/benchpod-digital` | First board with built-in 5 V I/O: an LSF0108 level shifter on every LA channel, 1.8, 3.3 or 5 V, J1 pin 21 as the switched and measured reference. Pull-up or pull-down with 10k, 2.2k or both on every channel (two TCA6416A). Switched DUT supplies on J1: pin 17 3.3 V behind a current-limited switch (SY6280AAC, about 1.45 A), pin 18 1.8 V from its own regulator (AP2112K-1.8, about 250 mA continuous). Current limit on the 3.3 V LA bank feed (SY6280AAC, about 0.68 A) and a 1k bleeder on J1 pin 21, with more decoupling at the level shifters and the pin 21 switch. Pull-ups on the two unused ROM bootloader inputs (PA10, PB5). ESD protection on the reset and boot buttons (100 nF and a series resistor at each switch). Labels and pin-1 marks on the power terminals. USB-A host port for the DUT's own USB (flashing and USB host). Second board revision strap. Memory-mapped W25Q. Ordered, not yet brought up. |
+| BenchPod v4-Analog | Analog module | `analog-v4` | `pcb/benchpod-analog` | 4-20 mA input behind a 30 mA limiter with a 100 ohm sense resistor. DAC clock and data swapped on the flat cable (pairs with the v4 digital board). More ESD clamps. Labels and pin-1 marks on the terminals. Module EEPROM revision 4.0. Ordered, not yet brought up. |
 
 To get the files for your board, check out its tag:
 
@@ -69,7 +67,7 @@ To get the files for your board, check out its tag:
 git checkout analog-v3r1
 ```
 
-Every tag holds all KiCad projects; use the folder from the table. Older boards: `v1.0.0` and
+Every tag holds all KiCad projects; use the folder from the table. `pcb/benchpod` (the single board) exists only in the tags up to `analog-v3r2`. Older boards: `v1.0.0` and
 `v1.0.1` are v1, `v2.0.0` is v2.
 
 The v3 tags used to be named `v3.0.0` (now `analog-v3`), `v3.0.1-digital` (now `digital-v3`),
