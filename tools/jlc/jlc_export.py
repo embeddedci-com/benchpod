@@ -335,8 +335,12 @@ def pcb_parts(brd):
     return parts
 
 
-def check_fields(rep, sch, pcb):
+def check_fields(rep, sch, pcb, manual_only=()):
     diffs = []
+    for ref in manual_only:
+        part = pcb.get(ref)
+        if not part or not all(part[k] for k in ('dnp', 'no_bom', 'no_pos')):
+            diffs.append('%s: manual-only footprint must be present, DNP and excluded from BOM and position files' % ref)
     for ref in sorted(set(sch) | set(pcb), key=natural_key):
         s, p = sch.get(ref), pcb.get(ref)
         if s is None:
@@ -793,7 +797,7 @@ def process(root, cfg, key, out_root, allow_dirty, now):
         pcb = pcb_parts(brd)
         for r, p in pcb.items():
             p['ref'] = r
-        check_fields(rep, sch, pcb)
+        check_fields(rep, sch, pcb, board.get('manual_only', ()))
         asm = check_bom(rep, pcb)
         bottom = check_side(rep, board, asm)
         check_silk(rep, brd, board)

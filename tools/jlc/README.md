@@ -17,6 +17,14 @@ tools/jlc/jlc-export analog --out /some/dir  # default output is fab/ at the rep
 bundled with KiCad on macOS, or set `KICAD_PYTHON`) and runs `jlc_export.py`. `kicad-cli` must be on
 the PATH. There are no checks you can switch off.
 
+## Digital v4r1 development pull-ups
+
+Keep digital R193 and R194 DNP and excluded from the BOM and position files.
+Check e enforces all three flags for the digital board's `manual_only` references.
+Only hand-fit the two 4.7 kΩ 0805 parts for development with an unmodified analog 4.0
+module. This restores an always-on pull-up path into an unpowered module.
+Remove both before fitting analog 4.1 or a 4.0 module with local pull-ups.
+
 ## Checks
 
 All checks run before any fab file is written. One FAIL means exit code 1, no fab files, and a
