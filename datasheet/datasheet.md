@@ -170,6 +170,8 @@ The I/O HEADER is a keyed, shrouded 2x13 right-angle header with 2.54 mm pitch, 
 - **DUT RESET**: dedicated reset line to the DUT, used when flashing and by reset commands.
 - **CAN high / CAN low**: CAN or CAN FD bus through an on-board transceiver, with a switchable termination.
 
+Digital v4.1 changes what pins 17-22 and LA1-LA14 do at power-up and how DUT RESET is driven. See I/O header on digital v4.1 under Electrical characteristics.
+
 ### Terminal blocks
 
 All terminal blocks are pluggable, 3.81 mm pitch. Pins are listed left to right, looking at the connector from outside the board.
@@ -249,6 +251,26 @@ The v3r3 board covered by the preceding tables does not support 5 V I/O. On digi
 | Above 4 MHz | 2.2 kΩ in parallel with 10 kΩ (about 1.8 kΩ) |
 
 MISO remains an input without an automatic pull-up. Manual settings, including off, take priority until restored to auto or reset. These settings apply only at 5 V. Verify high-level voltage and timing at the receiver with the intended wiring and load. The switching threshold does not guarantee a usable SPI rate.
+
+</div>
+<div class="keep" markdown="1">
+
+### I/O header on digital v4.1
+
+Digital v4.1 connects nothing on the I/O HEADER to the DUT until the firmware is told to. The state below holds at power-up and while the pod is in reset, before the firmware runs. It needs firmware with v4.1 support: `status` then reports `board_rev` `"v4r1"`. Do not run older firmware on a v4.1 board.
+
+| Pin | At power-up and reset | Switched on by |
+|---|---|---|
+| LA1-LA14 | Isolated from the pod's I/O | Setting an I/O voltage |
+| 17, 18 (+3.3 V, +1.8 V out) | Off | `target_power` with supply `3v3` or `1v8`, or the active wiring profile |
+| 19, 20 (CAN) | Transceiver in standby | Starting CAN, or the active wiring profile |
+| 21 (LA_REF) | Off | Setting an I/O voltage (1.8 V, 3.3 V or 5 V) |
+| 22 (DUT RESET) | Released | A reset command, or flashing |
+
+The active wiring profile is applied at each boot, so a saved profile turns its outputs back on by itself. A profile with no I/O voltage leaves LA1-LA14 isolated and LA_REF off.
+
+- **LA_REF** follows the I/O voltage: 1.8 V or 3.3 V, or 5 V in 5 V I/O mode. Switching to or from 5 V turns it off first. Before turning it on, the pod checks that pin 21 is near 0 V and refuses if something is already powering it. Never connect a supply to LA_REF.
+- **DUT RESET** is open-drain through a transistor. The pod only pulls the line low and never drives it high, so it works with 1.8 V, 3.3 V and 5 V DUTs. The pod does not pull pin 22 up: the DUT must have its own reset pull-up, as most MCUs do. When the pod is unpowered or in reset, the line is released.
 
 </div>
 <div class="keep" markdown="1">
