@@ -1972,6 +1972,17 @@
 		)
 		(uuid "893d2407-2db8-4b18-9c87-7fa8958cbf7a")
 	)
+	(text "U57 releases BUCK_EN after eFuse inrush. C119 sets the 3.3 V ramp."
+		(exclude_from_sim no)
+		(at 20.32 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a43c5872-c795-48b1-a9fa-c49df60f1644")
+	)
 	(text "+3V3 to 1V2 LDO"
 		(exclude_from_sim no)
 		(at 15.17 130 0)
@@ -2375,6 +2386,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 55.88) (xy 76.2 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7978973f-9f40-4916-8b95-52651716877e")
+	)
+	(wire
+		(pts
 			(xy 142.24 71.12) (xy 157.48 71.12)
 		)
 		(stroke
@@ -2712,6 +2733,28 @@
 			(type default)
 		)
 		(uuid "fcd7bfec-07a2-4eec-a856-b7ba43d8918c")
+	)
+	(global_label "BUCK_EN"
+		(shape input)
+		(at 60.96 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6330a3b9-dc6a-4ed0-a428-5a98ff331a08")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -11793,7 +11836,4 @@
 			(page "1")
 		)
 	)
-	(wire (pts (xy 50.8 55.88) (xy 76.2 55.88)) (stroke (width 0) (type default)) (uuid "7978973f-9f40-4916-8b95-52651716877e"))
-	(global_label "BUCK_EN" (shape input) (at 60.96 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6330a3b9-dc6a-4ed0-a428-5a98ff331a08"))
-	(text "U57 releases BUCK_EN after eFuse inrush. C119 sets the 3.3 V ramp." (exclude_from_sim no) (at 20.32 105.41 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a43c5872-c795-48b1-a9fa-c49df60f1644"))
 )
