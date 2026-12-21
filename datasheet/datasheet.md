@@ -207,7 +207,7 @@ Typical values at 25 °C, with the pod powered from a 5 V USB-C supply.
 | Supply input | 5 V DC via HOST / POWER (USB-C), protected by an eFuse. No power adapter is included: BenchPod runs from the computer's USB-C port |
 | Current consumption | About 0.26 A idle; under 0.5 A with all functions running (DUT power not included). Measured on the previous board revision |
 | DUT 5V output | 5 V from the input, switched, current limit about 2 A, shared with DUT 5V (USB-A). Together with the pod's own draw, limited by what the computer's USB-C port supplies (often 1.5 A or 3 A) |
-| EXT SUPPLY IN | 2.7-20 V DC, for example 3.3 V, 12 V or 19 V. Below about 2.5 V the output stays off, so it cannot pass 1.8 V. Above about 21.8 V the output switches off |
+| EXT SUPPLY IN | 2.7-20 V DC, for example 3.3 V, 12 V or 19 V. Below about 2.5 V the output stays off, so it cannot pass 1.8 V. Above about 21.8 V the output switches off. Not protected against reversed polarity |
 | DUT EXT output | Switched EXT SUPPLY IN, current limit about 3 A |
 | DUT current monitoring | On both DUT outputs: about 83 µA resolution on DUT 5V, 125 µA on DUT EXT |
 | BRIDGE POWER output | 5 V, current limit about 1 A |
@@ -476,6 +476,7 @@ The connection can be `usb`, the pod's network address, or `embeddedci:<name>` t
 
 - **DUT power can switch on at any time**, from tests, CI, AI agents or the web app. Unplug the DUT power plug before touching or reworking the DUT.
 - Several terminal blocks take the same plug: check each plug before inserting it. Use wires rated for 2 A (DUT 5V) and 3 A (DUT EXT).
+- **EXT SUPPLY IN polarity**: check + and GND before switching the supply on. A reversed supply can damage the pod and the supply, even at a low voltage.
 - Power from a computer or a CE or FCC marked USB-C power supply, 5 V, at least 1.5 A (3 A when DUT 5V is used).
 - Indoor, dry, on a non-conductive surface (case, stand or standoffs). Not a toy: keep away from children.
 
