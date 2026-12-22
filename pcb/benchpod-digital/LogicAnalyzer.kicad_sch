@@ -4409,7 +4409,7 @@
 		)
 		(uuid "5ef8cb47-add7-4c52-873c-65132f021d1a")
 	)
-	(text "5 V tolerant LA inputs (U65, U66 = LSF0108)\nEach LA line: J1 -> TVS -> 100R -> LSF0108 -> FPGA.\nA side = FPGA, referenced to LA_VCCIO (1.8/3.3 V).\nB side = connector side, tolerates 5 V.\nEN tied to RefB, biased from +5V through 200k\n(R205/R206) with 100n (C284/C285), per TI.\nU66 channel 7 = NRST (J1 pin 22), channel 8 unused.\nTVS U22/U23/U25/U34 + U28: TPD4E05U06 (no VDD pin,\n5.5 V working voltage, +/-12 kV contact).\n100R series (0603): see the SI and ESD sims."
+	(text "5 V tolerant LA inputs (U65, U66 = LSF0108)\nEach LA line: J1 -> TVS -> 150R -> LSF0108 -> FPGA.\nA side = FPGA, referenced to LA_VCCIO (1.8/3.3 V).\nB side = connector side, tolerates 5 V.\nEN tied to RefB, biased from +5V through 200k\n(R205/R206) with 100n (C284/C285), per TI.\nU66 channel 7 = NRST (J1 pin 22), channel 8 unused.\nTVS U22/U23/U25/U34 + U28: TPD4E05U06 (no VDD pin,\n5.5 V working voltage, +/-12 kV contact).\n150R series (0603): see the SI and ESD sims."
 		(exclude_from_sim no)
 		(at 332 161 0)
 		(effects
@@ -4485,7 +4485,7 @@
 		)
 		(uuid "c61adb06-cad8-4742-ad4c-b14a82b47924")
 	)
-	(text "The pulls sit on the DUT side of the LSF0108 (An_B nets, between the 100R and U65/U66 B pins)\nand follow VREF_OUT, so they work at 1.8, 3.3 and 5 V. Details on the LA pulls sheet."
+	(text "The pulls sit on the DUT side of the LSF0108 (An_B nets, between the 150R and U65/U66 B pins)\nand follow VREF_OUT, so they work at 1.8, 3.3 and 5 V. Details on the LA pulls sheet."
 		(exclude_from_sim no)
 		(at 16 137 0)
 		(effects
@@ -8138,7 +8138,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 267.97 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8214,7 +8214,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 267.97 66.04 90)
 			(hide yes)
 			(show_name no)
@@ -8225,7 +8225,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 267.97 66.04 90)
 			(hide yes)
 			(show_name no)
@@ -8258,7 +8258,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 267.97 66.04 90)
 			(hide yes)
 			(show_name no)
@@ -10071,7 +10071,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 267.97 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10147,7 +10147,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 267.97 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -10158,7 +10158,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 267.97 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -10191,7 +10191,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 267.97 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -10599,7 +10599,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10675,7 +10675,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -10686,7 +10686,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -10719,7 +10719,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -11578,7 +11578,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 267.97 91.44 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11654,7 +11654,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 267.97 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -11665,7 +11665,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 267.97 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -11698,7 +11698,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 267.97 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -11958,7 +11958,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12034,7 +12034,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 66.04 90)
 			(hide yes)
 			(show_name no)
@@ -12045,7 +12045,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 66.04 90)
 			(hide yes)
 			(show_name no)
@@ -12078,7 +12078,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 66.04 90)
 			(hide yes)
 			(show_name no)
@@ -12323,7 +12323,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12399,7 +12399,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 111.76 90)
 			(hide yes)
 			(show_name no)
@@ -12410,7 +12410,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 111.76 90)
 			(hide yes)
 			(show_name no)
@@ -12443,7 +12443,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 111.76 90)
 			(hide yes)
 			(show_name no)
@@ -12688,7 +12688,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 267.97 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12764,7 +12764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 267.97 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -12775,7 +12775,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 267.97 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -12808,7 +12808,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 267.97 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -12899,7 +12899,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 91.44 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12975,7 +12975,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -12986,7 +12986,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -13019,7 +13019,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 88.9 90)
 			(hide yes)
 			(show_name no)
@@ -13681,7 +13681,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13757,7 +13757,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -13768,7 +13768,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -13801,7 +13801,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -14946,7 +14946,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 60.96 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15022,7 +15022,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -15033,7 +15033,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -15066,7 +15066,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 58.42 90)
 			(hide yes)
 			(show_name no)
@@ -15973,7 +15973,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16049,7 +16049,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -16060,7 +16060,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -16093,7 +16093,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 73.66 90)
 			(hide yes)
 			(show_name no)
@@ -16895,7 +16895,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 267.97 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16971,7 +16971,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 267.97 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -16982,7 +16982,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 267.97 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -17015,7 +17015,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 267.97 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -17275,7 +17275,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 267.97 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17351,7 +17351,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 267.97 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -17362,7 +17362,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 267.97 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -17395,7 +17395,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 267.97 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -17720,7 +17720,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 85.09 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17796,7 +17796,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "YAGEO"
 			(at 85.09 104.14 90)
 			(hide yes)
 			(show_name no)
@@ -17807,7 +17807,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "PS03W4F1000T5E"
+		(property "Manufacturer_Part_Number" "SR0603FR-7T150RL"
 			(at 85.09 104.14 90)
 			(hide yes)
 			(show_name no)
@@ -17840,7 +17840,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2784878"
+		(property "LCSC" "C873675"
 			(at 85.09 104.14 90)
 			(hide yes)
 			(show_name no)
