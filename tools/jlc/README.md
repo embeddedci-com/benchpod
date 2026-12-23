@@ -42,6 +42,7 @@ All checks run before any fab file is written. One FAIL means exit code 1, no fa
 | h | Silkscreen | The `silk_text` from `boards.json` is not on F.SilkS or B.SilkS. |
 | i | Output cross-check | After generating in a temp folder: BOM and CPL headers, every designator exactly once in both, no duplicates, every CPL position inside the board outline, every copper layer, both masks, both silks, Edge.Cuts, PTH and NPTH drill files in the gerber zip; on every copper layer the filled copper area in the gerber is at least the filled zone area in the board file (2% tolerance), so a pour that did not reach the gerbers fails. Gerbers, drill files and CPL must share one origin (the board's drill/place file origin, or absolute coordinates when none is set): the outline in the gerbers must sit where the CPL's frame puts it, and every hole and every CPL position must lie inside that outline. Only then the files move to the output folder. |
 | j | Schematic BOM and PCB BOM match | The BOM exported from the schematic and the JLC BOM built from the PCB list the same assembled designators with the same LCSC number, and the same quantity per LCSC number. |
+| k | Connectors did not move | A connector (reference J, CN, USB or P) moved more than 0.01 mm, turned, changed side or footprint, was added or was removed since the previous version: the git tag in `previous` in `boards.json`. Positions are measured from the top left corner of the board outline. Mounting holes and buttons are not compared. |
 
 ## Output
 
@@ -74,6 +75,12 @@ Always check the rotations in the assembly preview.
 - `parity_info`: schematic-parity types that are only informational (for example
   `footprint_filters_mismatch`, because the LCSC footprints do not match the symbol filters on purpose).
 - `parity_warnings`: allowed count per other parity type.
+- `connector_changes`: connectors that moved on purpose since `previous`, as reference to the exact
+  text check k printed (for example `"J5": "moved +0.500, +0.000 mm (...)"`). Another move of the same
+  connector fails again. Check the case, the panels and the mating boards first.
+
+After ordering a version, tag it. When you start the next one, set `previous` to that tag and empty
+`connector_changes`. A board without an earlier version has `"previous": null`.
 
 The tool prints an info line when a baseline is higher than what it found, so you can tighten it.
 Never raise a number just to get a pass: look at the new items first.
@@ -85,7 +92,8 @@ Never raise a number just to get a pass: look at the new items first.
 
 `python3 tools/jlc/selftest.py` (it starts the tool with KiCad's Python itself) proves on temporary
 copies that a missing zone fill, a changed LCSC field and a dirty git state each make the export fail,
-and that a missing copper pour or a mismatched origin in the output files is caught.
+that a missing copper pour or a mismatched origin in the output files is caught, and that a moved
+connector fails unless that exact move is accepted.
 
 ## Not covered here
 

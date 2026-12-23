@@ -426,6 +426,102 @@ def check_silk(rep, brd, board):
                 ['expected text %r not found on F.SilkS or B.SilkS (update boards.json or the board)' % want])
 
 
+# ----------------------------------------------------------------------------- check k: connectors
+
+CONNECTOR_REF = re.compile(r'^(J|CN|USB|P)\d+$')
+MOVE_TOL = 0.01    # mm
+ROT_TOL = 0.01     # degrees
+
+
+def connector_snapshot(brd):
+    """Board outline size and every connector's place, measured from the outline's top left corner
+    (so moving the whole board on the KiCad page is not a change)."""
+    bb = brd.GetBoardEdgesBoundingBox()
+    x0, y0 = bb.GetLeft(), bb.GetTop()
+
+    def xy(p):
+        return (p.x - x0) / NM, (p.y - y0) / NM
+
+    conns = {}
+    for fp in brd.GetFootprints():
+        if CONNECTOR_REF.match(fp.GetReference()):
+            conns[fp.GetReference()] = {
+                'pos': xy(fp.GetPosition()), 'rot': fp.GetOrientationDegrees() % 360,
+                'side': 'bottom' if fp.GetLayer() == pcbnew.B_Cu else 'top',
+                'fpname': str(fp.GetFPID().GetLibItemName()),
+                'pads': sorted((pd.GetNumber(),) + xy(pd.GetPosition()) for pd in fp.Pads())}
+    return (bb.GetWidth() / NM, bb.GetHeight() / NM), conns
+
+
+def connector_changes(old, new):
+    """{ref: text} for every connector that is not in the same place in both snapshots."""
+    out = {}
+    for ref in sorted(set(old) | set(new), key=natural_key):
+        a, b = old.get(ref), new.get(ref)
+        if b is None:
+            out[ref] = 'removed (was at %.3f, %.3f)' % a['pos']
+            continue
+        if a is None:
+            out[ref] = 'new, at %.3f, %.3f' % b['pos']
+            continue
+        diff = []
+        dx, dy = b['pos'][0] - a['pos'][0], b['pos'][1] - a['pos'][1]
+        if max(abs(dx), abs(dy)) > MOVE_TOL:
+            diff.append('moved %+.3f, %+.3f mm (%.3f, %.3f to %.3f, %.3f)' % ((dx, dy) + a['pos'] + b['pos']))
+        if abs((b['rot'] - a['rot'] + 180) % 360 - 180) > ROT_TOL:
+            diff.append('rotated %g to %g degrees' % (a['rot'], b['rot']))
+        if a['side'] != b['side']:
+            diff.append('side %s to %s' % (a['side'], b['side']))
+        if a['fpname'] != b['fpname']:
+            diff.append('footprint %s to %s' % (a['fpname'], b['fpname']))
+        # same origin, but the footprint itself was edited
+        if not diff and ([p[0] for p in a['pads']] != [p[0] for p in b['pads']]
+                         or any(max(abs(p[1] - q[1]), abs(p[2] - q[2])) > MOVE_TOL
+                                for p, q in zip(a['pads'], b['pads']))):
+            diff.append('pads moved inside the footprint')
+        if diff:
+            out[ref] = '; '.join(diff)
+    return out
+
+
+def check_connectors(rep, root, board, brd, tmp):
+    """k: connectors sit where they did in the previous version ('previous' in boards.json, a git
+    tag), so the board still fits the case, the panels and the boards it plugs into."""
+    name = 'Connectors did not move'
+    if 'previous' not in board:
+        rep.add('k', name, False, ['no "previous" in boards.json: set it to the git tag of the last ordered '
+                                   'version, or to null for a first version'])
+        return
+    prev = board['previous']
+    if prev is None:
+        rep.add('k', name, True, ['first version, nothing to compare with'])
+        return
+    path = '%s/%s' % (board['dir'], board['pcb'])
+    r = run(['git', '-C', root, 'show', 'refs/tags/%s:%s' % (prev, path)], check=False)
+    if r.returncode != 0:
+        rep.add('k', name, False, ['cannot read %s at tag %s (git fetch --tags?): %s' % (path, prev, r.stderr.strip())])
+        return
+    old_path = os.path.join(tmp, 'previous.kicad_pcb')
+    with open(old_path, 'w') as f:
+        f.write(r.stdout)
+    old_size, old = connector_snapshot(pcbnew.LoadBoard(old_path))
+    size, new = connector_snapshot(brd)
+    accepted = board['accepted'].get('connector_changes', {})
+    changes = connector_changes(old, new)
+    bad = ['%s: %s' % (ref, c) for ref, c in changes.items() if accepted.get(ref) != c]
+    info = ['accepted change, %s: %s' % (ref, c) for ref, c in changes.items() if accepted.get(ref) == c]
+    info += ['accepted change no longer present: %s: %s' % (ref, c) for ref, c in accepted.items() if ref not in changes]
+    if max(abs(size[0] - old_size[0]), abs(size[1] - old_size[1])) > MOVE_TOL:
+        info.append('the board outline changed from %.2f x %.2f to %.2f x %.2f mm; positions are measured from '
+                    'its top left corner' % (old_size + size))
+    if bad:
+        rep.add('k', name, False, ['compared with %s:' % prev] + ['  ' + b for b in bad]
+                + ['move them back, or if it is on purpose (check the case and the mating boards) copy the text '
+                   'to accepted.connector_changes in boards.json'], info)
+    else:
+        rep.add('k', name, True, ['%d connectors compared with %s' % (len(new), prev)], info)
+
+
 # ----------------------------------------------------------------------------- board facts
 
 def board_facts(brd, pcb_path, proj, asm):
@@ -801,6 +897,7 @@ def process(root, cfg, key, out_root, allow_dirty, now):
         asm = check_bom(rep, pcb)
         bottom = check_side(rep, board, asm)
         check_silk(rep, brd, board)
+        check_connectors(rep, root, board, brd, tmp)
         if not rep.failed:
             tmp_out = os.path.join(tmp, 'out')
             os.makedirs(tmp_out)

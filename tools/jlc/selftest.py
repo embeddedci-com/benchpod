@@ -7,8 +7,10 @@ Wi-Fi bridge board in a throw-away git repo; the real board files are never touc
 Expected: a clean copy passes; a copy with one zone fill removed fails check b; a copy with a
 changed LCSC field fails check e (and f is unaffected); a copy with an uncommitted file fails check a;
 exported gerbers with the copper pours stripped from one layer fail the pour check, and a CPL or
-drill file with another origin than the gerbers fails the origin check (both part of check i).
+drill file with another origin than the gerbers fails the origin check (both part of check i); a moved
+connector fails check k, unless boards.json accepts exactly that move.
 """
+import json
 import os
 import re
 import shutil
@@ -26,6 +28,9 @@ PCB = BDIR + '/wifi-bridge.kicad_pcb'
 sys.path.insert(0, HERE)
 import gerber_pour  # noqa: E402
 
+with open(os.path.join(HERE, 'boards.json')) as _f:
+    PREVIOUS = json.load(_f)['boards'][BOARD]['previous']
+
 
 def git(tmp, *args):
     subprocess.run(['git', '-c', 'user.name=selftest', '-c', 'user.email=selftest@example.invalid',
@@ -40,6 +45,7 @@ def make_repo(tmp):
     git(tmp, 'init', '-q')
     git(tmp, 'add', '-A')
     git(tmp, 'commit', '-q', '-m', 'base')
+    git(tmp, 'tag', PREVIOUS)      # the untouched copy is the previous version for check k
 
 
 def block_end(text, start):
@@ -78,6 +84,52 @@ def change_lcsc(path):
     if n != 1:
         raise SystemExit('selftest: no LCSC property found to modify')
     open(path, 'w').write(new)
+
+
+def move_connector(tmp, accept=None):
+    """Moves J2 (Tag-Connect pads) by 0.05 mm; accept is the text to accept in boards.json."""
+    path = os.path.join(tmp, PCB)
+    text = open(path).read()
+    ref = text.index('(property "Reference" "J2"')
+    start = text.rindex('\n\t(footprint ', 0, ref)
+    m = re.compile(r'\n\t\t\(at ([-0-9.]+) ').search(text, start)
+    text = text[:m.start(1)] + '%g' % (float(m.group(1)) + 0.05) + text[m.end(1):]
+    open(path, 'w').write(text)
+    if accept:
+        cfgp = os.path.join(tmp, 'tools', 'jlc', 'boards.json')
+        cfg = json.load(open(cfgp))
+        cfg['boards'][BOARD]['accepted']['connector_changes'] = {'J2': accept}
+        json.dump(cfg, open(cfgp, 'w'))
+
+
+def connector_scenario():
+    """A moved connector fails check k; the printed text accepts that move and no other."""
+    name = '(v) moved connector fails check k until that exact move is accepted'
+    problems, line = [], None
+    for step in ('moved', 'accepted', 'other move accepted'):
+        accept = {'moved': None, 'accepted': line, 'other move accepted': 'moved +1.000, +0.000 mm'}[step]
+        tmp = tempfile.mkdtemp(prefix='jlc-selftest-')
+        try:
+            make_repo(tmp)
+            move_connector(tmp, accept)
+            git(tmp, 'add', '-A')
+            git(tmp, 'commit', '-q', '-m', 'mutation')
+            _, out = run_export(tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        want = 'PASS' if step == 'accepted' else 'FAIL'
+        if status_of(out, 'k') != want:
+            problems.append('%s: check k expected %s, got %s' % (step, want, status_of(out, 'k')))
+        if step == 'moved':
+            m = re.search(r'^\s+J2: (moved \+0\.050, .*)$', out, re.M)
+            if not m:
+                problems.append('the J2 move was not reported')
+                break
+            line = m.group(1)
+    print('%-4s %s' % ('ok' if not problems else 'FAIL', name))
+    for p in problems:
+        print('       ' + p)
+    return not problems
 
 
 def run_export(tmp):
@@ -201,13 +253,14 @@ def pour_scenario():
 def main():
     ok = [
         scenario('clean copy passes every check', lambda t: None, False,
-                 {'a': 'PASS', 'b': 'PASS', 'c': 'PASS', 'd': 'PASS', 'e': 'PASS', 'f': 'PASS', 'i': 'PASS'}),
+                 {'a': 'PASS', 'b': 'PASS', 'c': 'PASS', 'd': 'PASS', 'e': 'PASS', 'f': 'PASS', 'i': 'PASS', 'k': 'PASS'}),
         scenario('(i) one zone fill removed fails check b', lambda t: remove_one_zone_fill(os.path.join(t, PCB)),
                  True, {'a': 'PASS', 'b': 'FAIL'}),
         scenario('(ii) changed LCSC field fails check e', lambda t: change_lcsc(os.path.join(t, PCB)),
                  True, {'a': 'PASS', 'e': 'FAIL'}),
         scenario('(iii) dirty git state fails check a', dirty, False, {'a': 'FAIL'}),
         pour_scenario(),
+        connector_scenario(),
     ]
     print('selftest %s' % ('PASSED' if all(ok) else 'FAILED'))
     return 0 if all(ok) else 1
