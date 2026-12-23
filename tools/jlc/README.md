@@ -64,6 +64,10 @@ degrees) and export again. A footprint whose origin is pin 1 (pin headers) shows
 preview: list it in `position_from_pads` and its position becomes the middle of its pads.
 Always check the rotations in the assembly preview.
 
+JLC asks for a confirmation when its package name differs from our footprint name, even if the pads fit
+(U67 on the analog board: our SOT-23-6 is JLC's TSOP-6-1.5mm). After checking the pads, put JLC's name in
+`bom_footprint_names` for that board (LCSC number to package name). It only changes the JLC BOM file.
+
 ## Updating the accepted baseline
 
 `boards.json` has an `accepted` block per board:

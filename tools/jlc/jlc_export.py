@@ -660,12 +660,13 @@ def generate(proj, board, asm, brd, facts, tmp_out, label):
         px, py = (p['pad_x'], p['pad_y']) if p['fpname'] in from_pads else (p['x'], p['y'])
         cpl.append([ref, '%.4fmm' % ((px - x0) / NM), '%.4fmm' % ((y1 - py) / NM),
                     'B' if p['bottom'] else 'T', '%g' % rot])
+    bom_names = board.get('bom_footprint_names', {})   # LCSC number -> JLC's name for the same package
     bom_path = os.path.join(tmp_out, name + '-bom-jlc.csv')
     with open(bom_path, 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
         for (val, fpn, lcsc), refs in groups.items():
-            w.writerow([val, ','.join(sorted(refs, key=natural_key)), fpn, lcsc])
+            w.writerow([val, ','.join(sorted(refs, key=natural_key)), bom_names.get(lcsc, fpn), lcsc])
     cpl_path = os.path.join(tmp_out, name + '-cpl-jlc.csv')
     with open(cpl_path, 'w', newline='') as f:
         w = csv.writer(f)

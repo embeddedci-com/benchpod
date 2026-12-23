@@ -4780,7 +4780,7 @@
 		)
 		(uuid "f02eef0d-6549-490f-8ff9-cda15be55d62")
 	)
-	(text "ADC low range: K5, LOW_RANGE_EN (U53 OUT5, from U58 P5).\nK5 off = ±32.8 V (÷12, as v3r3). K5 on = ±5.46 V (÷2).\nOff: R91 + C72 43p + C271 47p to GND (NC1/NC2):\n  82.5k || ~97 pF (90p + ~7p stray), top 9.1p + 0.3p.\nOn: R182 910k || C269 47p to GND (NO1), C271 across R90 (NO2):\n  top 9.1 + 47 + 0.3 = 56.4p, bottom 47p + ~8p stray.\nLow range input 1.82 Mohm: 1x leads, not 10x probes.\nC269 47p confirmed on v3r4 (HF/DC 0.990, 0.987); C270 stays DNP.\nFirst v3r5 board: adc_comp_sweep.py on both ranges (R90 0805, C72 43p).\nNo K5: fit R183 + R184 (0 ohm, DNP) for the ÷12 divider only."
+	(text "ADC low range: K5, LOW_RANGE_EN (U53 OUT5, from U58 P5).\nK5 off = ±32.8 V (÷12, as v3r3). K5 on = ±5.46 V (÷2).\nOff: R91 + C72 43p + C271 47p to GND (NC1/NC2):\n  82.5k || ~97 pF (90p + ~7p stray), top 9.1p + 0.3p.\nOn: R182 909k || C269 47p to GND (NO1), C271 across R90 (NO2):\n  top 9.1 + 47 + 0.3 = 56.4p, bottom 47p + ~8p stray.\nLow range input 1.82 Mohm: 1x leads, not 10x probes.\nC269 47p confirmed on v3r4 (HF/DC 0.990, 0.987); C270 stays DNP.\nFirst v3r5 board: adc_comp_sweep.py on both ranges (R90 0805, C72 43p).\nNo K5: fit R183 + R184 (0 ohm, DNP) for the ÷12 divider only."
 		(exclude_from_sim no)
 		(at 237.49 174 0)
 		(effects
@@ -12633,7 +12633,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "910k"
+		(property "Value" "909k"
 			(at 256.54 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12677,7 +12677,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2686431"
+		(property "LCSC" "C3014193"
 			(at 254 115.57 0)
 			(hide yes)
 			(show_name no)
