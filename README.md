@@ -64,6 +64,7 @@ below to get the git tag with the exact design files for your board:
 | BenchPod v4-Analog | Analog module | `analog-v4` | `pcb/benchpod-analog` | 4-20 mA input behind a 30 mA limiter with a 100 ohm sense resistor. DAC clock and data swapped on the flat cable (pairs with the v4 digital board). More ESD clamps. Labels and pin-1 marks on the terminals. Module EEPROM revision 4.0. |
 | BenchPod v4r1-Digital | Digital only | `digital-v4r1` | `pcb/benchpod-digital` | The I/O header connects nothing to the DUT until the firmware switches it on: LA1-LA14 start isolated, the 3.3 V, 1.8 V and pin 21 outputs start off, CAN starts in standby, and DUT RESET is open-drain (pulled low only, so it works with 1.8, 3.3 and 5 V DUTs). LA1-LA14 series resistors 150 ohm instead of 100 ohm, for less overshoot on loose wires. The analog module's I2C pull-ups moved to the module. Board revision strap for v4r1. |
 | BenchPod v4r1-Analog | Analog module | `analog-v4r1` | `pcb/benchpod-analog` | The module's supplies start in sequence, with a supply supervisor (NCV308). I2C pull-ups on the module, powered from its own 3.3 V. ULN2003LV relay driver on the 5 V rail. 100 pF at the 3.3 V and ±12 V DAC amplifier inputs, for smaller update pulses at the outputs. |
+| BenchPod v4r2-Digital | Digital only | `digital-v4r2` | `pcb/benchpod-digital` | A ferrite bead and 22 pF on the ADC clock to the analog module, the filter the DAC lines already had. Otherwise the same as v4r1: same firmware, `status` also reports `board_rev` `"v4r1"`. |
 
 To get the files for your board, check out its tag:
 
@@ -81,8 +82,8 @@ v4 is the first board with 5 V I/O. It was called digital v3r4 and analog module
 was designed; the feature jump made it a major version. A v4 digital board needs a v4 analog
 module (or both older): the DAC lines on the flat cable are swapped.
 
-Use a v4r1 digital board with a v4r1 analog module: the module's I2C pull-ups moved from the digital
-board to the module. A v4r1 digital board also needs firmware with v4.1 support, where `status`
+Use a v4r1 or v4r2 digital board with a v4r1 analog module: the module's I2C pull-ups moved from the digital
+board to the module. A v4r1 or v4r2 digital board also needs firmware with v4.1 support, where `status`
 reports `board_rev` `"v4r1"`. Do not run older firmware on it. The [datasheet](datasheet/datasheet.md)
 lists what each I/O header pin does at power-up.
 
